@@ -14,6 +14,13 @@ var serverVersion = ServerVersion.AutoDetect(connectionString);
 
 builder.Services.AddDbContext<NemocniceDbContext>(optionBuilder => optionBuilder.UseMySql(connectionString, serverVersion));
 
+builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+builder.Services.AddScoped<IPatientRepository, PatientRepository>();
+builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
+builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
+builder.Services.AddScoped<IMedicalRecordRepository, MedicalRecordRepository>();
+builder.Services.AddScoped<IVaccinationRepository, VaccinationRepository>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
