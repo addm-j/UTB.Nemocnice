@@ -5,6 +5,9 @@
     ViewData["Title"] = "Administrace oddělení";
 }
 <h1>@ViewData["Title"]</h1>
+<p>
+    <a asp-action="Create" class="btn btn-success">Vytvořit nové oddělení</a>
+</p>
 
 @{
     if (Model != null && Model.Count > 0)

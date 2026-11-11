@@ -19,5 +19,11 @@ namespace UTB.Nemocnice.Application.Implementation
         {
             return await _departmentRepository.GetAllAsync();
         }
+
+        public async Task Create(Department department)
+        {
+            await _departmentRepository.AddAsync(department);
+            await _departmentRepository.SaveChangesAsync();
+        }
     }
 }

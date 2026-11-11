@@ -20,5 +20,23 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
             var departments = await _departmentAppService.SelectAll();
             return View(departments);
         }
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(Department department)
+        {
+            if (ModelState.IsValid)
+            {
+                await _departmentAppService.Create(department);
+                return RedirectToAction(nameof(Select));
+            }
+            return View(department);
+        }
     }
 }

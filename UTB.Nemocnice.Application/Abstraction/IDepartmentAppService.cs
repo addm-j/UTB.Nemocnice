@@ -7,5 +7,6 @@ namespace UTB.Nemocnice.Application.Abstraction
     public interface IDepartmentAppService
     {
         Task<IEnumerable<Department>> SelectAll();
+        Task Create(Department department);
     }
 }
