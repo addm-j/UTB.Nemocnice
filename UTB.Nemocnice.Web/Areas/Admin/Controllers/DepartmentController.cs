@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using UTB.Nemocnice.Domain.Interfaces.Repository;
+using UTB.Nemocnice.Application.Abstraction;
+using UTB.Nemocnice.Domain.Entities;
 using System.Threading.Tasks;
 
 namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
@@ -7,16 +8,16 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
     [Area("Admin")]
     public class DepartmentController : Controller
     {
-        private readonly IDepartmentRepository _departmentRepository;
+        private readonly IDepartmentAppService _departmentAppService;
 
-        public DepartmentController(IDepartmentRepository departmentRepository)
+        public DepartmentController(IDepartmentAppService departmentAppService)
         {
-            _departmentRepository = departmentRepository;
+            _departmentAppService = departmentAppService;
         }
 
         public async Task<IActionResult> Select()
         {
-            var departments = await _departmentRepository.GetAllAsync();
+            var departments = await _departmentAppService.SelectAll();
             return View(departments);
         }
     }

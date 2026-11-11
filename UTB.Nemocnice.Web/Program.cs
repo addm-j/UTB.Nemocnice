@@ -2,6 +2,8 @@ using System.Data.Common;
 using UTB.Nemocnice.Infrastructure.Database;
 using UTB.Nemocnice.Domain.Interfaces.Repository;
 using UTB.Nemocnice.Infrastructure.Repository;
+using UTB.Nemocnice.Application.Abstraction;
+using UTB.Nemocnice.Application.Implementation;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,6 +22,8 @@ builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
 builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
 builder.Services.AddScoped<IMedicalRecordRepository, MedicalRecordRepository>();
 builder.Services.AddScoped<IVaccinationRepository, VaccinationRepository>();
+
+builder.Services.AddScoped<UTB.Nemocnice.Application.Abstraction.IDepartmentAppService, UTB.Nemocnice.Application.Implementation.DepartmentAppService>();
 
 var app = builder.Build();
 

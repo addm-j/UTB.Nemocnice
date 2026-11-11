@@ -1,30 +1,39 @@
-﻿@model IEnumerable<UTB.Nemocnice.Domain.Entities.Department>
+﻿@model IList<UTB.Nemocnice.Domain.Entities.Department>
+@using UTB.Nemocnice.Domain.Entities
 
 @{
-    ViewData["Title"] = "Seznam oddělení";
+    ViewData["Title"] = "Administrace oddělení";
 }
+<h1>@ViewData["Title"]</h1>
 
-<h1>Seznam oddělení (Administrace)</h1>
-
-<table class="table">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Název</th>
-            <th>Popis</th>
-        </tr>
-    </thead>
-    <tbody>
-        @if (Model != null)
-        {
-            foreach (var item in Model)
-            {
+@{
+    if (Model != null && Model.Count > 0)
+    {
+        <table class="table">
+            <thead>
                 <tr>
-                    <td>@item.Id</td>
-                    <td>@item.Name</td>
-                    <td>@item.Description</td>
+                    <th scope="col">@nameof(Department.Id)</th>
+                    <th scope="col">@nameof(Department.Name)</th>
+                    <th scope="col">@nameof(Department.Description)</th>
                 </tr>
-            }
-        }
-    </tbody>
-</table>
+            </thead>
+            <tbody>
+
+                @for (int i = 0; i < Model.Count; ++i)
+                {
+                    Department department = Model[i];
+                    <tr>
+                        <th scope="row">@department.Id</th>
+                        <td>@department.Name</td>
+                        <td>@department.Description</td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>Tabulka oddělení je prázdná!</p>
+    }
+}
