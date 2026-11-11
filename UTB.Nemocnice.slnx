@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="UTB.Nemocnice.Application/UTB.Nemocnice.Application.csproj" />
+  <Project Path="UTB.Nemocnice.Domain/UTB.Nemocnice.Domain.csproj" />
+  <Project Path="UTB.Nemocnice.Infrastructure/UTB.Nemocnice.Infrastructure.csproj" />
+  <Project Path="UTB.Nemocnice.Web/UTB.Nemocnice.Web.csproj" />
+</Solution>
