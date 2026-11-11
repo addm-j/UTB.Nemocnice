@@ -5,6 +5,7 @@
     ViewData["Title"] = "Administrace oddělení";
 }
 <h1>@ViewData["Title"]</h1>
+
 <p>
     <a asp-action="Create" class="btn btn-success">Vytvořit nové oddělení</a>
 </p>
@@ -18,10 +19,10 @@
                     <th scope="col">@nameof(Department.Id)</th>
                     <th scope="col">@nameof(Department.Name)</th>
                     <th scope="col">@nameof(Department.Description)</th>
+                    <th scope="col">Akce</th>
                 </tr>
             </thead>
             <tbody>
-
                 @for (int i = 0; i < Model.Count; ++i)
                 {
                     Department department = Model[i];
@@ -29,9 +30,13 @@
                         <th scope="row">@department.Id</th>
                         <td>@department.Name</td>
                         <td>@department.Description</td>
+                        <td>
+                            <form asp-action="Delete" asp-route-id="@department.Id" method="post" onsubmit="return confirm('Opravdu chcete toto oddělení smazat?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Smazat</button>
+                            </form>
+                        </td>
                     </tr>
                 }
-
             </tbody>
         </table>
     }

@@ -8,5 +8,6 @@ namespace UTB.Nemocnice.Application.Abstraction
     {
         Task<IEnumerable<Department>> SelectAll();
         Task Create(Department department);
+        Task<bool> Delete(int id);
     }
 }

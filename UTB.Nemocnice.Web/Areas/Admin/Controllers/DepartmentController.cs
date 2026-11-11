@@ -38,5 +38,18 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
             }
             return View(department);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var deleted = await _departmentAppService.Delete(id);
+            if (deleted)
+            {
+                return RedirectToAction(nameof(Select));
+            }
+            // Zde by mohlo být chybové hlášení
+            return RedirectToAction(nameof(Select));
+        }
     }
 }

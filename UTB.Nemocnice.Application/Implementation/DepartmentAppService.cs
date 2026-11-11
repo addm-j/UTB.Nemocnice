@@ -25,5 +25,16 @@ namespace UTB.Nemocnice.Application.Implementation
             await _departmentRepository.AddAsync(department);
             await _departmentRepository.SaveChangesAsync();
         }
+
+        public async Task<bool> Delete(int id)
+        {
+            var department = await _departmentRepository.GetByIdAsync(id);
+            if (department != null)
+            {
+                _departmentRepository.Delete(department);
+                return await _departmentRepository.SaveChangesAsync();
+            }
+            return false;
+        }
     }
 }
