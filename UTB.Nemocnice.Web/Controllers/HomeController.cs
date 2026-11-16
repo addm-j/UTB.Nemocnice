@@ -1,19 +1,24 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using UTB.Nemocnice.Application.Abstraction;
+using UTB.Nemocnice.Application.ViewModels;
 using UTB.Nemocnice.Web.Models;
 
 namespace UTB.Nemocnice.Web.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly IHomeService _homeService;
+
+        public HomeController(IHomeService homeService)
         {
-            return View();
+            _homeService = homeService;
         }
 
-        public IActionResult Privacy()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            IndexViewModel viewModel = await _homeService.GetHomeIndexViewModel();
+            return View(viewModel);
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

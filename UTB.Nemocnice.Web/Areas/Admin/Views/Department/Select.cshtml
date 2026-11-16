@@ -31,7 +31,7 @@
                         <td>@department.Name</td>
                         <td>@department.Description</td>
                         <td>
-                            <form asp-action="Delete" asp-route-id="@department.Id" method="post" onsubmit="return confirm('Opravdu chcete toto oddělení smazat?');">
+                            <form asp-action="Delete" asp-route-id="@department.Id" method="post" onsubmit="return confirmDelete();">
                                 <button type="submit" class="btn btn-danger btn-sm">Smazat</button>
                             </form>
                         </td>
@@ -44,4 +44,8 @@
     {
         <p>Tabulka oddělení je prázdná!</p>
     }
+}
+
+@section Scripts {
+    <script src="~/js/dialogs.js"></script>
 }
