@@ -49,20 +49,3 @@ Následující návrh představuje hlavní doménové entity.
 ### Vaccination (Očkování)
 * `PatientId` (int, FK) - Očkovaný pacient
 * `VaccineName` (string) - Název vakcíny
-
----
-
-## Obecné podmínky pro projekt
-* Návrh webové aplikace projektu (funkční požadavky, návrh entit/diagramu tříd/databáze). Můžete vytvořit dokument ve Wordu (nemusíte dělat diagramy v EA).
-* Webová aplikace typu ASP.NET Core MVC (verze 10.x nebo vyšší).
-* Aplikace může být vytvořena kompletně v této technologii, nebo lze využít jen pro back-end, např. ve formě Web API.
-* Jedinou povolenou alternativou je vytvoření backendu v Javě (framework Spring MVC) nebo Python (Django MVC), anebo PHP (Laravel -> MVC!!!) - doporučeno jen pokud už s tímto máte zkušenosti!
-* Vytvoření Area "Admin", ve které budou uloženy Controllery a View pro správu všech položek v databázi adminem (admin bude moct spravovat i data uživatele, ale nebude jim smět měnit hash hesla).
-* Ve správě položek musí být implementována i editace položek.
-* Bude vyřešena hlavně serverová validace (ale nejlépe i ta klientská), včetně vytvoření jednoho vlastního validačního atributu (tzn. takového, který jste vytvořili sami!).
-* Bude umožněna registrace a přihlášení uživatele pomocí Identity nebo ekvivalentního frameworku -> celkem aspoň 2 role (admin, zákazník/klient, popř. manager/redaktor apod.).
-* Prvky na stránce by měly být responzivní (pomocí Bootstrap nebo jiné technologie, anebo vlastním řešením). Pro front-end je možné použít jakýkoliv framework (např. Vue, React, Angular, SvelteKit apod.).
-* Vypracovat projekt tak, aby řešení dostatečně pokrylo vybrané téma.
-* Pokud si nejste jistí, tak konzultujte se mnou vypracovaný návrh/řešení ještě před obhajobou.
-* **Nepovinné:** upload souboru/obrázku. (bonusový bod)
-* **Nepovinné:** Vytvoření unit testů pro metody v aspoň jednom dostatečně složitém Controlleru (např. pro správu produktů). Unit testy musí být v samostatném projektu. (bonusový bod)
