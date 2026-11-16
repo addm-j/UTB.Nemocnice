@@ -7,7 +7,7 @@ namespace UTB.Nemocnice.Web.Validations.Adapters
 {
     public class FirstLetterUppercaseAttributeAdapter : AttributeAdapterBase<FirstLetterUppercaseAttribute>
     {
-        public FirstLetterUppercaseAttributeAdapter(FirstLetterUppercaseAttribute attribute, IStringLocalizer stringLocalizer)
+        public FirstLetterUppercaseAttributeAdapter(FirstLetterUppercaseAttribute attribute, IStringLocalizer? stringLocalizer)
             : base(attribute, stringLocalizer)
         {
         }
@@ -16,7 +16,7 @@ namespace UTB.Nemocnice.Web.Validations.Adapters
         {
             if (context == null)
             {
-                throw new ArgumentNullException(nameof(context));
+                throw new System.ArgumentNullException(nameof(context));
             }
 
             MergeAttribute(context.Attributes, "data-val", "true");
