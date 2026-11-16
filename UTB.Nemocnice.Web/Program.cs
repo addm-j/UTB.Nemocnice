@@ -5,16 +5,20 @@ using UTB.Nemocnice.Infrastructure.Repository;
 using UTB.Nemocnice.Application.Abstraction;
 using UTB.Nemocnice.Application.Implementation;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Mvc.DataAnnotations;
+using UTB.Nemocnice.Web.Validations.Providers;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 
 var connectionString = builder.Configuration.GetConnectionString("MySql");
 var serverVersion = ServerVersion.AutoDetect(connectionString);
 
 builder.Services.AddDbContext<NemocniceDbContext>(optionBuilder => optionBuilder.UseMySql(connectionString, serverVersion));
+
+builder.Services.AddSingleton<ValidationAttributeAdapterProvider>();
+builder.Services.AddSingleton<IValidationAttributeAdapterProvider, ClientValidationAttributeAdapterProvider>();
 
 builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 builder.Services.AddScoped<IPatientRepository, PatientRepository>();

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using UTB.Nemocnice.Domain.Validations;
 using System.Text;
 
 namespace UTB.Nemocnice.Domain.Entities
@@ -11,6 +12,7 @@ namespace UTB.Nemocnice.Domain.Entities
     {
         [Required]
         [StringLength(100)]
+        [FirstLetterUppercase]
         public string Name { get; set; }
 
         [StringLength(500)]
