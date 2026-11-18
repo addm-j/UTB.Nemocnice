@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.DataAnnotations;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Data.Common;
 using UTB.Nemocnice.Application.Abstraction;
@@ -9,7 +8,6 @@ using UTB.Nemocnice.Domain.Interfaces.Repository;
 using UTB.Nemocnice.Infrastructure.Database;
 using UTB.Nemocnice.Infrastructure.Identity;
 using UTB.Nemocnice.Infrastructure.Repository;
-using UTB.Nemocnice.Infrastructure.Identity;
 using UTB.Nemocnice.Web.Validations.Providers;
 
 var builder = WebApplication.CreateBuilder(args);

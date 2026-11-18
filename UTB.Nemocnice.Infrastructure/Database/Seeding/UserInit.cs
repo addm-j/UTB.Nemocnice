@@ -59,7 +59,7 @@ namespace UTB.Nemocnice.Infrastructure.Database.Seeding
         private string CreatePasswordHash(string password)
         {
             PasswordHasher<User> passwordHasher = new PasswordHasher<User>();
-            return passwordHasher.HashPassword(null, password);
+            return passwordHasher.HashPassword(null!, password);
         }
     }
 }
