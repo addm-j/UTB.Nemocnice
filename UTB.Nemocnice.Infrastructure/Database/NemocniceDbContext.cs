@@ -1,13 +1,13 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using UTB.Nemocnice.Domain.Entities;
 using UTB.Nemocnice.Infrastructure.Database.Seeding;
+using UTB.Nemocnice.Infrastructure.Identity;
 
 namespace UTB.Nemocnice.Infrastructure.Database
 {
-    public class NemocniceDbContext : DbContext
+    public class NemocniceDbContext : IdentityDbContext<User, Role, int>
     {
         public DbSet<Patient> Patients { get; set; }
         public DbSet<Doctor> Doctors { get; set; }
@@ -19,7 +19,7 @@ namespace UTB.Nemocnice.Infrastructure.Database
         public NemocniceDbContext(DbContextOptions<NemocniceDbContext> options) : base(options)
         {
         }
-        
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -49,7 +49,14 @@ namespace UTB.Nemocnice.Infrastructure.Database
             modelBuilder.Entity<Department>().HasData(departmentInit.GetDepartments());
             modelBuilder.Entity<Doctor>().HasData(doctorInit.GetDoctors());
             modelBuilder.Entity<Patient>().HasData(patientInit.GetPatients());
-        }
 
+            RoleInit roleInit = new RoleInit();
+            UserInit userInit = new UserInit();
+            UserRoleInit userRoleInit = new UserRoleInit();
+
+            modelBuilder.Entity<Role>().HasData(roleInit.GetRoles());
+            modelBuilder.Entity<User>().HasData(userInit.GetUsers());
+            modelBuilder.Entity<IdentityUserRole<int>>().HasData(userRoleInit.GetUserRoles());
+        }
     }
 }

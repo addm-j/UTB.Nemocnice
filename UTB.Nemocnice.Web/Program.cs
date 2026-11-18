@@ -1,11 +1,15 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using System.Data.Common;
-using UTB.Nemocnice.Infrastructure.Database;
-using UTB.Nemocnice.Domain.Interfaces.Repository;
-using UTB.Nemocnice.Infrastructure.Repository;
 using UTB.Nemocnice.Application.Abstraction;
 using UTB.Nemocnice.Application.Implementation;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Mvc.DataAnnotations;
+using UTB.Nemocnice.Domain.Interfaces.Repository;
+using UTB.Nemocnice.Infrastructure.Database;
+using UTB.Nemocnice.Infrastructure.Identity;
+using UTB.Nemocnice.Infrastructure.Repository;
+using UTB.Nemocnice.Infrastructure.Identity;
 using UTB.Nemocnice.Web.Validations.Providers;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +20,17 @@ var connectionString = builder.Configuration.GetConnectionString("MySql");
 var serverVersion = ServerVersion.AutoDetect(connectionString);
 
 builder.Services.AddDbContext<NemocniceDbContext>(optionBuilder => optionBuilder.UseMySql(connectionString, serverVersion));
+
+builder.Services.AddIdentity<User, Role>(options =>
+{
+    options.Password.RequireDigit = false;
+    options.Password.RequiredLength = 4;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequireLowercase = false;
+})
+.AddEntityFrameworkStores<NemocniceDbContext>()
+.AddDefaultTokenProviders();
 
 builder.Services.AddSingleton<ValidationAttributeAdapterProvider>();
 builder.Services.AddSingleton<IValidationAttributeAdapterProvider, ClientValidationAttributeAdapterProvider>();
