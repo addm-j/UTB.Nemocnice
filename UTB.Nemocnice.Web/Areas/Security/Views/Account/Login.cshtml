@@ -1,0 +1,54 @@
+﻿@model UTB.Nemocnice.Application.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Přihlášení";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0 rounded-lg form-container">
+                <div class="card-header text-center bg-primary text-white rounded-top">
+                    <h3 class="font-weight-light my-2">Přihlášení do systému</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Login" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        
+                        <div class="form-floating mb-3">
+                            <input asp-for="Username" class="form-control" placeholder="Uživatelské jméno" />
+                            <label asp-for="Username">Uživatelské jméno</label>
+                            <span asp-validation-for="Username" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="form-floating mb-3">
+                            <input asp-for="Password" class="form-control" placeholder="Heslo" />
+                            <label asp-for="Password">Heslo</label>
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="form-check mb-3">
+                            <input asp-for="RememberMe" class="form-check-input" />
+                            <label asp-for="RememberMe" class="form-check-label">
+                                @Html.DisplayNameFor(m => m.RememberMe)
+                            </label>
+                        </div>
+                        
+                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                            <a class="small" href="#">Zapomněli jste heslo?</a>
+                            <button type="submit" class="btn btn-primary px-4">Přihlásit se</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3 bg-light">
+                    <div class="small">
+                        Nemáte ještě účet? <a asp-action="Register">Zaregistrujte se!</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
