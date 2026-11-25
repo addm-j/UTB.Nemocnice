@@ -9,6 +9,8 @@ using UTB.Nemocnice.Infrastructure.Database;
 using UTB.Nemocnice.Infrastructure.Identity;
 using UTB.Nemocnice.Infrastructure.Repository;
 using UTB.Nemocnice.Web.Validations.Providers;
+using UTB.Nemocnice.Domain.Entities.Interfaces.Managers;
+using UTB.Nemocnice.Infrastructure.Managers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,9 +28,24 @@ builder.Services.AddIdentity<User, Role>(options =>
     options.Password.RequireNonAlphanumeric = false;
     options.Password.RequireUppercase = false;
     options.Password.RequireLowercase = false;
+
+    options.User.RequireUniqueEmail = true;
+    options.Lockout.AllowedForNewUsers = true;
+    options.Lockout.MaxFailedAccessAttempts = 5;
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(10);
 })
 .AddEntityFrameworkStores<NemocniceDbContext>()
 .AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.HttpOnly = true;
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+    options.LoginPath = "/Security/Account/Login";
+    options.LogoutPath = "/Security/Account/Logout";
+    options.AccessDeniedPath = "/Security/Account/Login";
+    options.SlidingExpiration = true;
+});
 
 builder.Services.AddSingleton<ValidationAttributeAdapterProvider>();
 builder.Services.AddSingleton<IValidationAttributeAdapterProvider, ClientValidationAttributeAdapterProvider>();
@@ -44,6 +61,9 @@ builder.Services.AddScoped<IVaccinationRepository, VaccinationRepository>();
 builder.Services.AddScoped<UTB.Nemocnice.Application.Abstraction.IDepartmentAppService, UTB.Nemocnice.Application.Implementation.DepartmentAppService>();
 builder.Services.AddScoped<UTB.Nemocnice.Application.Abstraction.IDoctorAppService, UTB.Nemocnice.Application.Implementation.DoctorAppService>();
 builder.Services.AddScoped<UTB.Nemocnice.Application.Abstraction.IHomeService, UTB.Nemocnice.Application.Implementation.HomeService>();
+
+builder.Services.AddScoped<IAccountManager, AccountIdentityManager>();
+builder.Services.AddScoped<IAccountService, AccountService>();
 
 var app = builder.Build();
 

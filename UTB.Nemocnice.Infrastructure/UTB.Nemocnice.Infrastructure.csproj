@@ -20,4 +20,12 @@
     <ProjectReference Include="..\UTB.Nemocnice.Domain\UTB.Nemocnice.Domain.csproj" />
   </ItemGroup>
 
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="NewFolder\" />
+	</ItemGroup>
+
 </Project>

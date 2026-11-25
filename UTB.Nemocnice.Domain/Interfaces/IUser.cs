@@ -1,6 +1,6 @@
 ﻿namespace UTB.Nemocnice.Domain.Interfaces
 {
-    public interface IUser<TKey> : IEntity<TKey>
+    public interface IUser
     {
         string? UserName { get; set; }
         string? Email { get; set; }
