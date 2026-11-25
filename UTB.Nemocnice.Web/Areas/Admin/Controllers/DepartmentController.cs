@@ -1,11 +1,14 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
 using UTB.Nemocnice.Application.Abstraction;
 using UTB.Nemocnice.Domain.Entities;
-using System.Threading.Tasks;
+using UTB.Nemocnice.Domain.Entities.Enums;
 
 namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = nameof(Roles.Admin))]
     public class DepartmentController : Controller
     {
         private readonly IDepartmentAppService _departmentAppService;
