@@ -42,6 +42,9 @@
                             (User.IsInRole(nameof(Roles.Admin)) || User.IsInRole(nameof(Roles.Doctor)) || User.IsInRole(nameof(Roles.Nurse))))
                         {
                             <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Patient" asp-action="Select">Správa pacientů</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="Admin" asp-controller="Appointment" asp-action="Select">Správa termínů</a>
                             </li>
                         }

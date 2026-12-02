@@ -60,10 +60,12 @@ builder.Services.AddScoped<IVaccinationRepository, VaccinationRepository>();
 
 builder.Services.AddScoped<UTB.Nemocnice.Application.Abstraction.IDepartmentAppService, UTB.Nemocnice.Application.Implementation.DepartmentAppService>();
 builder.Services.AddScoped<UTB.Nemocnice.Application.Abstraction.IDoctorAppService, UTB.Nemocnice.Application.Implementation.DoctorAppService>();
+builder.Services.AddScoped<UTB.Nemocnice.Application.Abstraction.IPatientAppService, UTB.Nemocnice.Application.Implementation.PatientAppService>();
 builder.Services.AddScoped<UTB.Nemocnice.Application.Abstraction.IHomeService, UTB.Nemocnice.Application.Implementation.HomeService>();
 
 builder.Services.AddScoped<IAccountManager, AccountIdentityManager>();
 builder.Services.AddScoped<IAccountService, AccountService>();
+
 
 var app = builder.Build();
 

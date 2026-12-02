@@ -1,0 +1,55 @@
+﻿@model IList<UTB.Nemocnice.Domain.Entities.Patient>
+@using UTB.Nemocnice.Domain.Entities
+
+@{
+    ViewData["Title"] = "Administrace pacientů";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Vytvořit nového pacienta</a>
+</p>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">@nameof(Patient.Id)</th>
+                <th scope="col">Jméno</th>
+                <th scope="col">Příjmení</th>
+                <th scope="col">Datum narození</th>
+                <th scope="col">Číslo pojištěnce</th>
+                <th scope="col">Akce</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; ++i)
+            {
+                Patient patient = Model[i];
+                <tr>
+                    <th scope="row">@patient.Id</th>
+                    <td>@patient.FirstName</td>
+                    <td>@patient.LastName</td>
+                    <td>@patient.BirthDate.ToString("dd.MM.yyyy")</td>
+                    <td>@patient.InsuranceNumber</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@patient.Id" class="btn btn-warning btn-sm">Upravit</a>
+                        <form asp-action="Delete" asp-route-id="@patient.Id" method="post" class="d-inline" onsubmit="return confirmDelete();">
+                            <button type="submit" class="btn btn-danger btn-sm">Smazat</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Tabulka pacientů je prázdná!</p>
+}
+
+@section Scripts {
+    <script src="~/js/dialogs.js"></script>
+}
