@@ -20,10 +20,29 @@ namespace UTB.Nemocnice.Application.Implementation
             return await _departmentRepository.GetAllAsync();
         }
 
+        public async Task<Department?> SelectById(int id)
+        {
+            return await _departmentRepository.GetByIdAsync(id);
+        }
+
         public async Task Create(Department department)
         {
             await _departmentRepository.AddAsync(department);
             await _departmentRepository.SaveChangesAsync();
+        }
+
+        public async Task<bool> Edit(Department department)
+        {
+            var existing = await _departmentRepository.GetByIdAsync(department.Id);
+            if (existing == null)
+            {
+                return false;
+            }
+
+            existing.Name = department.Name;
+            existing.Description = department.Description;
+
+            return await _departmentRepository.SaveChangesAsync();
         }
 
         public async Task<bool> Delete(int id)

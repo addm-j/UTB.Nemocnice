@@ -42,16 +42,38 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
             return View(department);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var department = await _departmentAppService.SelectById(id);
+            if (department == null)
+            {
+                return NotFound();
+            }
+            return View(department);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(Department department)
+        {
+            if (ModelState.IsValid)
+            {
+                bool edited = await _departmentAppService.Edit(department);
+                if (!edited)
+                {
+                    return NotFound();
+                }
+                return RedirectToAction(nameof(Select));
+            }
+            return View(department);
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {
-            var deleted = await _departmentAppService.Delete(id);
-            if (deleted)
-            {
-                return RedirectToAction(nameof(Select));
-            }
-            // Zde by mohlo být chybové hlášení
+            await _departmentAppService.Delete(id);
             return RedirectToAction(nameof(Select));
         }
     }
