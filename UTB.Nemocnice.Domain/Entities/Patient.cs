@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
 
 namespace UTB.Nemocnice.Domain.Entities
 {
@@ -11,18 +10,18 @@ namespace UTB.Nemocnice.Domain.Entities
     {
         [Required]
         [StringLength(50)]
-        public string FirstName { get; set; }
+        public string FirstName { get; set; } = string.Empty;
 
         [Required]
         [StringLength(50)]
-        public string LastName { get; set; }
+        public string LastName { get; set; } = string.Empty;
 
         [Required]
         public DateTime BirthDate { get; set; }
 
         [Required]
         [StringLength(20)]
-        public string InsuranceNumber { get; set; }
+        public string InsuranceNumber { get; set; } = string.Empty;
 
         public virtual ICollection<Appointment> Appointments { get; set; }
         public virtual ICollection<MedicalRecord> MedicalRecords { get; set; }

@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
 
 namespace UTB.Nemocnice.Domain.Entities
 {
@@ -12,11 +10,11 @@ namespace UTB.Nemocnice.Domain.Entities
         [Required]
         public int PatientId { get; set; }
         [ForeignKey(nameof(PatientId))]
-        public virtual Patient Patient { get; set; }
+        public virtual Patient? Patient { get; set; }
 
         [Required]
         [StringLength(100)]
-        public string VaccineName { get; set; }
+        public string VaccineName { get; set; } = string.Empty;
 
         [Required]
         public DateTime DateGiven { get; set; }

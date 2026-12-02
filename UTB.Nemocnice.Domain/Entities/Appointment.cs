@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
 using UTB.Nemocnice.Domain.Entities.Enums;
 
 namespace UTB.Nemocnice.Domain.Entities
@@ -15,12 +13,12 @@ namespace UTB.Nemocnice.Domain.Entities
 
         public int? PatientId { get; set; }
         [ForeignKey(nameof(PatientId))]
-        public virtual Patient Patient { get; set; }
+        public virtual Patient? Patient { get; set; }
 
         [Required]
         public int DoctorId { get; set; }
         [ForeignKey(nameof(DoctorId))]
-        public virtual Doctor Doctor { get; set; }
+        public virtual Doctor? Doctor { get; set; }
 
         [Required]
         public AppointmentType Type { get; set; }

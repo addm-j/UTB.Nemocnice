@@ -11,6 +11,6 @@ namespace UTB.Nemocnice.Domain.Entities
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public TKey Id { get; set; }
+        public TKey Id { get; set; } = default!;
     }
 }

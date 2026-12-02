@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using UTB.Nemocnice.Domain.Validations;
-using System.Text;
 
 namespace UTB.Nemocnice.Domain.Entities
 {
@@ -13,10 +11,10 @@ namespace UTB.Nemocnice.Domain.Entities
         [Required]
         [StringLength(100)]
         [FirstLetterUppercase]
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
         [StringLength(500)]
-        public string Description { get; set; }
+        public string Description { get; set; } = string.Empty;
 
         public virtual ICollection<Doctor> Doctors { get; set; }
 

@@ -1,30 +1,33 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
+using UTB.Nemocnice.Domain.Validations;
 
 namespace UTB.Nemocnice.Domain.Entities
 {
     [Table(nameof(Doctor))]
     public class Doctor : Entity<int>
     {
-        [Required]
+        [Required(ErrorMessage = "Jméno je povinné.")]
         [StringLength(50)]
-        public string FirstName { get; set; }
+        [FirstLetterUppercase]
+        public string FirstName { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "Příjmení je povinné.")]
         [StringLength(50)]
-        public string LastName { get; set; }
+        [FirstLetterUppercase]
+        public string LastName { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "Specializace je povinná.")]
         [StringLength(100)]
-        public string Specialization { get; set; }
+        [FirstLetterUppercase]
+        public string Specialization { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "Vyberte oddělení.")]
         public int DepartmentId { get; set; }
+
         [ForeignKey(nameof(DepartmentId))]
-        public virtual Department Department { get; set; }
+        public virtual Department? Department { get; set; }
 
         public virtual ICollection<Appointment> Appointments { get; set; }
         public virtual ICollection<MedicalRecord> MedicalRecords { get; set; }

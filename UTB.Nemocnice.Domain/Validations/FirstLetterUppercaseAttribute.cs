@@ -7,7 +7,7 @@ namespace UTB.Nemocnice.Domain.Validations
     [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter)]
     public class FirstLetterUppercaseAttribute : ValidationAttribute
     {
-        protected override ValidationResult IsValid(object value, ValidationContext validationContext)
+        protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
         {
             if (value == null)
             {
@@ -15,7 +15,7 @@ namespace UTB.Nemocnice.Domain.Validations
             }
             else if (value is string text)
             {
-                if (text == String.Empty)
+                if (text == string.Empty)
                     return ValidationResult.Success;
 
                 char firstChar = text.First();
