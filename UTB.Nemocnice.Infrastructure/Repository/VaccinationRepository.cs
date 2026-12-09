@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using UTB.Nemocnice.Domain.Entities;
 using UTB.Nemocnice.Domain.Interfaces.Repository;
 using UTB.Nemocnice.Infrastructure.Database;
@@ -8,6 +12,14 @@ namespace UTB.Nemocnice.Infrastructure.Repository
     {
         public VaccinationRepository(NemocniceDbContext context) : base(context)
         {
+        }
+
+        public async Task<IEnumerable<Vaccination>> GetAllWithPatientAsync()
+        {
+            return await _context.Vaccinations
+                .Include(v => v.Patient)
+                .OrderByDescending(v => v.DateGiven)
+                .ToListAsync();
         }
     }
 }

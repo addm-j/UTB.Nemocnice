@@ -1,0 +1,55 @@
+﻿@model IList<UTB.Nemocnice.Domain.Entities.Vaccination>
+@using UTB.Nemocnice.Domain.Entities
+
+@{
+    ViewData["Title"] = "Evidence očkování";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Zapsat nové očkování</a>
+</p>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">@nameof(Vaccination.Id)</th>
+                <th scope="col">Pacient</th>
+                <th scope="col">Název vakcíny</th>
+                <th scope="col">Datum podání</th>
+                <th scope="col">Datum další dávky</th>
+                <th scope="col">Akce</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; ++i)
+            {
+                Vaccination vaccination = Model[i];
+                <tr>
+                    <th scope="row">@vaccination.Id</th>
+                    <td>@(vaccination.Patient != null ? $"{vaccination.Patient.FirstName} {vaccination.Patient.LastName}" : "-")</td>
+                    <td>@vaccination.VaccineName</td>
+                    <td>@vaccination.DateGiven.ToString("dd.MM.yyyy")</td>
+                    <td>@(vaccination.NextDoseDate.HasValue ? vaccination.NextDoseDate.Value.ToString("dd.MM.yyyy") : "-")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@vaccination.Id" class="btn btn-warning btn-sm">Upravit</a>
+                        <form asp-action="Delete" asp-route-id="@vaccination.Id" method="post" class="d-inline" onsubmit="return confirmDelete();">
+                            <button type="submit" class="btn btn-danger btn-sm">Smazat</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Tabulka očkování je prázdná!</p>
+}
+
+@section Scripts {
+    <script src="~/js/dialogs.js"></script>
+}
