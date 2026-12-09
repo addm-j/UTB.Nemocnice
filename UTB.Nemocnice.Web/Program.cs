@@ -56,6 +56,7 @@ builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
 builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
 builder.Services.AddScoped<IMedicalRecordRepository, MedicalRecordRepository>();
 builder.Services.AddScoped<IVaccinationRepository, VaccinationRepository>();
+builder.Services.AddScoped<IAppointmentAppService, AppointmentAppService>();
 
 
 builder.Services.AddScoped<UTB.Nemocnice.Application.Abstraction.IDepartmentAppService, UTB.Nemocnice.Application.Implementation.DepartmentAppService>();

@@ -1,0 +1,70 @@
+﻿@model IList<UTB.Nemocnice.Domain.Entities.Appointment>
+@using UTB.Nemocnice.Domain.Entities
+@using UTB.Nemocnice.Domain.Entities.Enums
+
+@{
+    ViewData["Title"] = "Administrace termínů";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Vypsat nový termín</a>
+</p>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">@nameof(Appointment.Id)</th>
+                <th scope="col">Datum a čas</th>
+                <th scope="col">Lékař</th>
+                <th scope="col">Pacient</th>
+                <th scope="col">Typ</th>
+                <th scope="col">Stav</th>
+                <th scope="col">Akce</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; ++i)
+            {
+                Appointment appointment = Model[i];
+                <tr>
+                    <th scope="row">@appointment.Id</th>
+                    <td>@appointment.DateTime.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@(appointment.Doctor != null ? $"MUDr. {appointment.Doctor.FirstName} {appointment.Doctor.LastName}" : "-")</td>
+                    <td>@(appointment.Patient != null ? $"{appointment.Patient.FirstName} {appointment.Patient.LastName}" : "Volný termín")</td>
+                    <td>@Html.DisplayFor(_ => appointment.Type)</td>
+                    <td>
+                        @{
+                            string badgeClass = appointment.Status switch
+                            {
+                                AppointmentStatus.Volno => "bg-success",
+                                AppointmentStatus.Rezervovano => "bg-primary",
+                                AppointmentStatus.Dokonceno => "bg-secondary",
+                                AppointmentStatus.Zruseno => "bg-danger",
+                                _ => "bg-secondary"
+                            };
+                        }
+                        <span class="badge @badgeClass">@Html.DisplayFor(_ => appointment.Status)</span>
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@appointment.Id" class="btn btn-warning btn-sm">Upravit</a>
+                        <form asp-action="Delete" asp-route-id="@appointment.Id" method="post" class="d-inline" onsubmit="return confirmDelete();">
+                            <button type="submit" class="btn btn-danger btn-sm">Smazat</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Tabulka termínů je prázdná!</p>
+}
+
+@section Scripts {
+    <script src="~/js/dialogs.js"></script>
+}
