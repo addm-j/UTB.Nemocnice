@@ -1,0 +1,57 @@
+﻿@model IList<UTB.Nemocnice.Domain.Entities.MedicalRecord>
+@using UTB.Nemocnice.Domain.Entities
+
+@{
+    ViewData["Title"] = "Lékařské záznamy";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Vytvořit nový záznam</a>
+</p>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">@nameof(MedicalRecord.Id)</th>
+                <th scope="col">Datum</th>
+                <th scope="col">Pacient</th>
+                <th scope="col">Lékař</th>
+                <th scope="col">Diagnóza</th>
+                <th scope="col">Předpis / léčba</th>
+                <th scope="col">Akce</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; ++i)
+            {
+                MedicalRecord record = Model[i];
+                <tr>
+                    <th scope="row">@record.Id</th>
+                    <td>@record.Date.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@(record.Patient != null ? $"{record.Patient.FirstName} {record.Patient.LastName}" : "-")</td>
+                    <td>@(record.Doctor != null ? $"MUDr. {record.Doctor.FirstName} {record.Doctor.LastName}" : "-")</td>
+                    <td>@record.Diagnosis</td>
+                    <td>@(string.IsNullOrWhiteSpace(record.Prescription) ? "-" : record.Prescription)</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@record.Id" class="btn btn-warning btn-sm">Upravit</a>
+                        <form asp-action="Delete" asp-route-id="@record.Id" method="post" class="d-inline" onsubmit="return confirmDelete();">
+                            <button type="submit" class="btn btn-danger btn-sm">Smazat</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Tabulka lékařských záznamů je prázdná!</p>
+}
+
+@section Scripts {
+    <script src="~/js/dialogs.js"></script>
+}

@@ -7,12 +7,12 @@ namespace UTB.Nemocnice.Domain.Entities
     [Table(nameof(MedicalRecord))]
     public class MedicalRecord : Entity<int>
     {
-        [Required]
+        [Required(ErrorMessage = "Vyberte pacienta.")]
         public int PatientId { get; set; }
         [ForeignKey(nameof(PatientId))]
         public virtual Patient? Patient { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Vyberte lékaře.")]
         public int DoctorId { get; set; }
         [ForeignKey(nameof(DoctorId))]
         public virtual Doctor? Doctor { get; set; }
@@ -21,14 +21,16 @@ namespace UTB.Nemocnice.Domain.Entities
         [ForeignKey(nameof(AppointmentId))]
         public virtual Appointment? Appointment { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Datum záznamu je povinné.")]
         public DateTime Date { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Diagnóza je povinná.")]
         public string Diagnosis { get; set; } = string.Empty;
 
-        public string Prescription { get; set; } = string.Empty;
+        [DisplayFormat(ConvertEmptyStringToNull = false)]
+        public string? Prescription { get; set; } = string.Empty;
 
-        public string Notes { get; set; } = string.Empty;
+        [DisplayFormat(ConvertEmptyStringToNull = false)]
+        public string? Notes { get; set; } = string.Empty;
     }
 }

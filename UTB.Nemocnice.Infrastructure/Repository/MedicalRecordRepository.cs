@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using UTB.Nemocnice.Domain.Entities;
 using UTB.Nemocnice.Domain.Interfaces.Repository;
 using UTB.Nemocnice.Infrastructure.Database;
@@ -10,5 +14,14 @@ namespace UTB.Nemocnice.Infrastructure.Repository
         {
         }
 
+        public async Task<IEnumerable<MedicalRecord>> GetAllWithDetailsAsync()
+        {
+            return await _context.MedicalRecords
+                .Include(m => m.Patient)
+                .Include(m => m.Doctor)
+                .Include(m => m.Appointment)
+                .OrderByDescending(m => m.Date)
+                .ToListAsync();
+        }
     }
 }

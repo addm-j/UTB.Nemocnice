@@ -48,9 +48,19 @@
                                 <a class="nav-link text-dark" asp-area="Admin" asp-controller="Appointment" asp-action="Select">Správa termínů</a>
                             </li>
                         }
+
+                        @* Odkazy viditelné pro Administrátora a lékaře *@
+                        @if (User.Identity != null && User.Identity.IsAuthenticated &&
+                            (User.IsInRole(nameof(Roles.Admin)) || User.IsInRole(nameof(Roles.Doctor))))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="MedicalRecord" asp-action="Select">Lékařské záznamy</a>
+                            </li>
+                        }
                     </ul>
 
                     <ul class="navbar-nav">
+                        @* Nepřihlášení uživatelé *@
                         @if (User.Identity == null || !User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
@@ -64,6 +74,7 @@
                                 </a>
                             </li>
                         }
+                        @* Přihlášení uživatelé *@
                         else
                         {
                             <li class="nav-item">
