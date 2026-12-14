@@ -43,6 +43,8 @@ namespace UTB.Nemocnice.Infrastructure.Managers
 
             if (result.Succeeded)
             {
+                user.Id = identityUser.Id;
+
                 IdentityResult roleResult = await _userManager.AddToRoleAsync(identityUser, role.ToString());
                 if (!roleResult.Succeeded)
                 {

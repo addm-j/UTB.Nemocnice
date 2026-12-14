@@ -25,6 +25,11 @@ namespace UTB.Nemocnice.Application.Implementation
             return await _patientRepository.GetByIdAsync(id);
         }
 
+        public async Task<Patient?> SelectByUserId(int userId)
+        {
+            return await _patientRepository.GetByUserIdAsync(userId);
+        }
+
         public async Task Create(Patient patient)
         {
             await _patientRepository.AddAsync(patient);
