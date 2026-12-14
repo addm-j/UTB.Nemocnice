@@ -4,13 +4,14 @@ using Microsoft.EntityFrameworkCore;
 using System.Data.Common;
 using UTB.Nemocnice.Application.Abstraction;
 using UTB.Nemocnice.Application.Implementation;
+using UTB.Nemocnice.Domain.Entities.Interfaces.Managers;
+using UTB.Nemocnice.Domain.Interfaces.Managers;
 using UTB.Nemocnice.Domain.Interfaces.Repository;
 using UTB.Nemocnice.Infrastructure.Database;
 using UTB.Nemocnice.Infrastructure.Identity;
+using UTB.Nemocnice.Infrastructure.Managers;
 using UTB.Nemocnice.Infrastructure.Repository;
 using UTB.Nemocnice.Web.Validations.Providers;
-using UTB.Nemocnice.Domain.Entities.Interfaces.Managers;
-using UTB.Nemocnice.Infrastructure.Managers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -59,6 +60,8 @@ builder.Services.AddScoped<IVaccinationRepository, VaccinationRepository>();
 builder.Services.AddScoped<IAppointmentAppService, AppointmentAppService>();
 builder.Services.AddScoped<IMedicalRecordAppService, MedicalRecordAppService>();
 builder.Services.AddScoped<IVaccinationAppService, VaccinationAppService>();
+builder.Services.AddScoped<IUserManager, UserIdentityManager>();
+builder.Services.AddScoped<IUserAppService, UserAppService>();
 
 
 builder.Services.AddScoped<UTB.Nemocnice.Application.Abstraction.IDepartmentAppService, UTB.Nemocnice.Application.Implementation.DepartmentAppService>();
