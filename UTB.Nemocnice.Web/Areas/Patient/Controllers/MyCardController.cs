@@ -7,8 +7,9 @@ using UTB.Nemocnice.Application.Abstraction;
 using UTB.Nemocnice.Application.ViewModels;
 using UTB.Nemocnice.Domain.Entities.Enums;
 
-namespace UTB.Nemocnice.Web.Controllers
+namespace UTB.Nemocnice.Web.Areas.Patient.Controllers
 {
+    [Area("Patient")]
     [Authorize(Roles = nameof(Roles.Patient))]
     public class MyCardController : Controller
     {

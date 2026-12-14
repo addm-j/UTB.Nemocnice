@@ -41,7 +41,7 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Patient patient)
+        public async Task<IActionResult> Create(Domain.Entities.Patient patient)
         {
             await ValidateUniqueUserLink(patient);
 
@@ -70,7 +70,7 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(Patient patient)
+        public async Task<IActionResult> Edit(Domain.Entities.Patient patient)
         {
             await ValidateUniqueUserLink(patient);
 
@@ -96,7 +96,7 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
             return RedirectToAction(nameof(Select));
         }
 
-        private async Task ValidateUniqueUserLink(Patient patient)
+        private async Task ValidateUniqueUserLink(Domain.Entities.Patient patient)
         {
             if (patient.UserId.HasValue)
             {

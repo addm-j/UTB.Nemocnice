@@ -9,8 +9,9 @@ using UTB.Nemocnice.Application.ViewModels;
 using UTB.Nemocnice.Domain.Entities;
 using UTB.Nemocnice.Domain.Entities.Enums;
 
-namespace UTB.Nemocnice.Web.Controllers
+namespace UTB.Nemocnice.Web.Areas.Patient.Controllers
 {
+    [Area("Patient")]
     [Authorize(Roles = nameof(Roles.Patient))]
     public class ReservationController : Controller
     {
@@ -106,7 +107,7 @@ namespace UTB.Nemocnice.Web.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private async Task<Patient?> GetCurrentPatientAsync()
+        private async Task<Domain.Entities.Patient?> GetCurrentPatientAsync()
         {
             string? idValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (!int.TryParse(idValue, out int userId))
