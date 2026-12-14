@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="~/css/login.css" />
 </head>
 <body>
-    <header>
+    <header class="sticky-top">
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">NIS</a>
@@ -26,36 +26,44 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Domů</a>
                         </li>
 
-                        @* Odkazy viditelné pouze pro Administrátora *@
+                        @* Rozbalovací menu pouze pro Administrátora *@
                         @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole(nameof(Roles.Admin)))
                         {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Department" asp-action="Select">Správa oddělení</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Doctor" asp-action="Select">Správa lékařů</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="User" asp-action="Select">Správa uživatelů</a>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Administrace
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                    <li>
+                                        <a class="dropdown-item" asp-area="Admin" asp-controller="Department" asp-action="Select">Oddělení</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-area="Admin" asp-controller="Doctor" asp-action="Select">Lékaři</a>
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <a class="dropdown-item" asp-area="Admin" asp-controller="User" asp-action="Select">Uživatelé a role</a>
+                                    </li>
+                                </ul>
                             </li>
                         }
 
-                        @* Odkazy viditelné pro Administrátora i zdravotnický personál *@
+                        @* Provozní odkazy pro Administrátora i zdravotnický personál *@
                         @if (User.Identity != null && User.Identity.IsAuthenticated &&
                             (User.IsInRole(nameof(Roles.Admin)) || User.IsInRole(nameof(Roles.Doctor)) || User.IsInRole(nameof(Roles.Nurse))))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Patient" asp-action="Select">Správa pacientů</a>
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Patient" asp-action="Select">Pacienti</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Appointment" asp-action="Select">Správa termínů</a>
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Appointment" asp-action="Select">Termíny</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Vaccination" asp-action="Select">Evidence očkování</a>
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Vaccination" asp-action="Select">Očkování</a>
                             </li>
                         }
 
-                        @* Odkazy viditelné pro Administrátora a lékaře *@
+                        @* Odkaz viditelný pro Administrátora a lékaře *@
                         @if (User.Identity != null && User.Identity.IsAuthenticated &&
                             (User.IsInRole(nameof(Roles.Admin)) || User.IsInRole(nameof(Roles.Doctor))))
                         {
@@ -75,7 +83,6 @@
                             </li>
                         }
                     </ul>
-
 
 
                     <ul class="navbar-nav">
