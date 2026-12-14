@@ -62,6 +62,7 @@ builder.Services.AddScoped<IMedicalRecordAppService, MedicalRecordAppService>();
 builder.Services.AddScoped<IVaccinationAppService, VaccinationAppService>();
 builder.Services.AddScoped<IUserManager, UserIdentityManager>();
 builder.Services.AddScoped<IUserAppService, UserAppService>();
+builder.Services.AddScoped<IProfileAppService, ProfileAppService>();
 
 
 builder.Services.AddScoped<UTB.Nemocnice.Application.Abstraction.IDepartmentAppService, UTB.Nemocnice.Application.Implementation.DepartmentAppService>();

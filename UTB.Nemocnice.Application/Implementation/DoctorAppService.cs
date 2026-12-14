@@ -20,6 +20,11 @@ namespace UTB.Nemocnice.Application.Implementation
             return await _doctorRepository.GetAllWithDepartmentAsync();
         }
 
+        public async Task<Doctor?> SelectByUserId(int userId)
+        {
+            return await _doctorRepository.GetByUserIdAsync(userId);
+        }
+
         public async Task<Doctor?> SelectById(int id)
         {
             return await _doctorRepository.GetByIdAsync(id);

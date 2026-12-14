@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using UTB.Nemocnice.Domain.Validations;
 
@@ -20,6 +21,16 @@ namespace UTB.Nemocnice.Application.ViewModels
         [FirstLetterUppercase]
         [Display(Name = "Příjmení")]
         public required string LastName { get; set; }
+
+        [Required(ErrorMessage = "Datum narození je povinné.")]
+        [DataType(DataType.Date)]
+        [Display(Name = "Datum narození")]
+        public DateTime BirthDate { get; set; } = new DateTime(1990, 1, 1);
+
+        [Required(ErrorMessage = "Číslo pojištěnce je povinné.")]
+        [StringLength(20, ErrorMessage = "Číslo pojištěnce může mít maximálně 20 znaků.")]
+        [Display(Name = "Číslo pojištěnce")]
+        public string InsuranceNumber { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Email je povinný.")]
         [EmailAddress(ErrorMessage = "Neplatný formát emailu.")]

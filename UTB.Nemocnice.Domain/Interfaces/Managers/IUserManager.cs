@@ -9,6 +9,7 @@ namespace UTB.Nemocnice.Domain.Interfaces.Managers
         Task<IList<(IUser User, Roles Role)>> GetAllWithRolesAsync();
         Task<(IUser User, Roles Role)?> GetByIdWithRoleAsync(int id);
         Task<string[]?> UpdateUserAndRoleAsync(IUser user, Roles newRole);
+        Task<string[]?> UpdateProfileAsync(IUser user);
         Task<string[]?> DeleteUserAsync(int id);
     }
 }

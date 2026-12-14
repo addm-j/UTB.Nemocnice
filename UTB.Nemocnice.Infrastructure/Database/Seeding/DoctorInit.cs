@@ -15,7 +15,8 @@ namespace UTB.Nemocnice.Infrastructure.Database.Seeding
                     FirstName = "Jan",
                     LastName = "Novák",
                     Specialization = "Kardiolog",
-                    DepartmentId = 1
+                    DepartmentId = 1,
+                    UserId = 2
                 },
                 new Doctor
                 {
@@ -23,7 +24,8 @@ namespace UTB.Nemocnice.Infrastructure.Database.Seeding
                     FirstName = "Petr",
                     LastName = "Svoboda",
                     Specialization = "Chirurg",
-                    DepartmentId = 2
+                    DepartmentId = 2,
+                    UserId = null
                 },
                 new Doctor
                 {
@@ -31,7 +33,8 @@ namespace UTB.Nemocnice.Infrastructure.Database.Seeding
                     FirstName = "Jana",
                     LastName = "Nová",
                     Specialization = "Pediatr",
-                    DepartmentId = 3
+                    DepartmentId = 3,
+                    UserId = null
                 }
             };
             return doctors;

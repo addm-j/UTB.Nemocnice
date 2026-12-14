@@ -27,6 +27,8 @@ namespace UTB.Nemocnice.Domain.Entities
         [StringLength(20)]
         public string InsuranceNumber { get; set; } = string.Empty;
 
+        public int? UserId { get; set; }
+
         public virtual ICollection<Appointment> Appointments { get; set; }
         public virtual ICollection<MedicalRecord> MedicalRecords { get; set; }
         public virtual ICollection<Vaccination> Vaccinations { get; set; }

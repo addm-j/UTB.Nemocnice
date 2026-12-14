@@ -42,6 +42,18 @@ namespace UTB.Nemocnice.Infrastructure.Database
                 .HasForeignKey(a => a.PatientId)
                 .OnDelete(DeleteBehavior.SetNull);
 
+            modelBuilder.Entity<Patient>()
+                .HasOne<User>()
+                .WithOne()
+                .HasForeignKey<Patient>(p => p.UserId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<Doctor>()
+                .HasOne<User>()
+                .WithOne()
+                .HasForeignKey<Doctor>(d => d.UserId)
+                .OnDelete(DeleteBehavior.SetNull);
+
             DepartmentInit departmentInit = new DepartmentInit();
             DoctorInit doctorInit = new DoctorInit();
             PatientInit patientInit = new PatientInit();

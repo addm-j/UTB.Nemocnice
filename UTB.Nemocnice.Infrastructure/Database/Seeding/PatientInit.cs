@@ -16,7 +16,8 @@ namespace UTB.Nemocnice.Infrastructure.Database.Seeding
                     FirstName = "Karel",
                     LastName = "Vomáčka",
                     BirthDate = new DateTime(1980, 5, 15),
-                    InsuranceNumber = "111222333"
+                    InsuranceNumber = "111222333",
+                    UserId = 3
                 },
                 new Patient
                 {
@@ -24,7 +25,8 @@ namespace UTB.Nemocnice.Infrastructure.Database.Seeding
                     FirstName = "Eva",
                     LastName = "Dvořáková",
                     BirthDate = new DateTime(1995, 10, 20),
-                    InsuranceNumber = "444555666"
+                    InsuranceNumber = "444555666",
+                    UserId = null
                 }
             };
             return patients;

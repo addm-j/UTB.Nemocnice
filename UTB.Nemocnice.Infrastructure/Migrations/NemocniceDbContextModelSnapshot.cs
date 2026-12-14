@@ -243,9 +243,15 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("DepartmentId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
                     b.ToTable("Doctor");
 
@@ -256,7 +262,8 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                             DepartmentId = 1,
                             FirstName = "Jan",
                             LastName = "Novák",
-                            Specialization = "Kardiolog"
+                            Specialization = "Kardiolog",
+                            UserId = 2
                         },
                         new
                         {
@@ -298,14 +305,12 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Notes")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<int>("PatientId")
                         .HasColumnType("int");
 
                     b.Property<string>("Prescription")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
@@ -345,7 +350,13 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
                     b.ToTable("Patient");
 
@@ -356,7 +367,8 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                             BirthDate = new DateTime(1980, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FirstName = "Karel",
                             InsuranceNumber = "111222333",
-                            LastName = "Vomáčka"
+                            LastName = "Vomáčka",
+                            UserId = 3
                         },
                         new
                         {
@@ -543,7 +555,7 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@NEMOCNICE.CZ",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEEcXhMuiycjmVAx/PQjmEEBbshM7InOSGHRJVK6LeY1vU8zRQ+UfRxonWXQeU1qQBg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEBcWLnpRivFVGB2nLuJ8qZM1eod0etWgtqcZyr9nURpHxWYMZs7IC0dsmYEw4o+JQQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "admin_security_stamp",
                             TwoFactorEnabled = false,
@@ -561,7 +573,7 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "NOVAK@NEMOCNICE.CZ",
                             NormalizedUserName = "DOCTOR",
-                            PasswordHash = "AQAAAAIAAYagAAAAEB4DDhz0sA+uo9V3WMA/BBq6FvPGiFrkOBCguS2IwqdiMaa4N2noBEiorXssc+eJ5A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOX+uFh/SxHKp/w3jQpvufIqrHqUiYdfi1hF5gn0FJnpqA0IkM2rUEFDoeQsLgxrrw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "doctor_security_stamp",
                             TwoFactorEnabled = false,
@@ -579,7 +591,7 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "KAREL@SEZNAM.CZ",
                             NormalizedUserName = "PATIENT",
-                            PasswordHash = "AQAAAAIAAYagAAAAEB0eViLiG8E1sC0UVSFm0m9C2xkUMPJBFMNmyueeci+fO3isFTVKC1sCBso5zRZVsg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEPSvmx2Qc5OQgMl3uXYwu63nJSD/6ldNaw0Q4Z33k6BByUUpMhpRHewNdeiAfAM3sA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "patient_security_stamp",
                             TwoFactorEnabled = false,
@@ -664,6 +676,11 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("UTB.Nemocnice.Infrastructure.Identity.User", null)
+                        .WithOne()
+                        .HasForeignKey("UTB.Nemocnice.Domain.Entities.Doctor", "UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Department");
                 });
 
@@ -690,6 +707,14 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                     b.Navigation("Doctor");
 
                     b.Navigation("Patient");
+                });
+
+            modelBuilder.Entity("UTB.Nemocnice.Domain.Entities.Patient", b =>
+                {
+                    b.HasOne("UTB.Nemocnice.Infrastructure.Identity.User", null)
+                        .WithOne()
+                        .HasForeignKey("UTB.Nemocnice.Domain.Entities.Patient", "UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
                 });
 
             modelBuilder.Entity("UTB.Nemocnice.Domain.Entities.Vaccination", b =>

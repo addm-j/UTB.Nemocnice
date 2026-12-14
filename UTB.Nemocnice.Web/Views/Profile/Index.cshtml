@@ -1,0 +1,100 @@
+﻿@model UTB.Nemocnice.Application.ViewModels.ProfileViewModel
+@using UTB.Nemocnice.Domain.Entities.Enums
+
+@{
+    ViewData["Title"] = "Můj profil";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p class="text-muted">Role v systému: <strong>@Html.DisplayFor(_ => Model.Role)</strong> (login: <code>@Model.UserName</code>)</p>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Index" method="post">
+            <input type="hidden" asp-for="UserName" />
+            <input type="hidden" asp-for="Role" />
+            <input type="hidden" asp-for="DoctorId" />
+            <input type="hidden" asp-for="PatientId" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <h5 class="mb-3">Osobní a kontaktní údaje</h5>
+
+            <div class="form-group mb-3">
+                <label asp-for="FirstName" class="control-label">Jméno</label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="LastName" class="control-label">Příjmení</label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Email" class="control-label">E-mail</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PhoneNumber" class="control-label">Telefon</label>
+                <input asp-for="PhoneNumber" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            @if (Model.Role == Roles.Doctor && Model.DoctorId.HasValue)
+            {
+                <hr />
+                <h5 class="mb-3">Karta lékaře</h5>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Specialization" class="control-label">Specializace</label>
+                    <input asp-for="Specialization" class="form-control" />
+                    <span asp-validation-for="Specialization" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="DepartmentId" class="control-label">Oddělení</label>
+                    <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-select"></select>
+                    <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                </div>
+            }
+
+            @if (Model.Role == Roles.Patient && Model.PatientId.HasValue)
+            {
+                <hr />
+                <h5 class="mb-3">Karta pacienta</h5>
+
+                <div class="form-group mb-3">
+                    <label asp-for="BirthDate" class="control-label">Datum narození</label>
+                    <input asp-for="BirthDate" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+                    <span asp-validation-for="BirthDate" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="InsuranceNumber" class="control-label">Číslo pojištěnce</label>
+                    <input asp-for="InsuranceNumber" class="form-control" />
+                    <span asp-validation-for="InsuranceNumber" class="text-danger"></span>
+                </div>
+            }
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Uložit údaje" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

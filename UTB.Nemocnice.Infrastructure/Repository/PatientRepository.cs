@@ -1,3 +1,5 @@
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using UTB.Nemocnice.Domain.Entities;
 using UTB.Nemocnice.Domain.Interfaces.Repository;
 using UTB.Nemocnice.Infrastructure.Database;
@@ -10,5 +12,10 @@ namespace UTB.Nemocnice.Infrastructure.Repository
         {
         }
 
+        public async Task<Patient?> GetByUserIdAsync(int userId)
+        {
+            return await _context.Patients
+                .FirstOrDefaultAsync(p => p.UserId == userId);
+        }
     }
 }

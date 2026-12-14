@@ -19,5 +19,12 @@ namespace UTB.Nemocnice.Infrastructure.Repository
                 .Include(d => d.Department)
                 .ToListAsync();
         }
+
+        public async Task<Doctor?> GetByUserIdAsync(int userId)
+        {
+            return await _context.Doctors
+                .Include(d => d.Department)
+                .FirstOrDefaultAsync(d => d.UserId == userId);
+        }
     }
 }

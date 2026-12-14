@@ -118,5 +118,24 @@ namespace UTB.Nemocnice.Infrastructure.Managers
             }
             return Roles.Patient;
         }
+
+        public async Task<string[]?> UpdateProfileAsync(IUser updatedUser)
+        {
+            var user = await _userManager.FindByIdAsync(updatedUser.Id.ToString());
+            if (user == null)
+            {
+                return new[] { "Uživatel nebyl nalezen." };
+            }
+
+            user.FirstName = updatedUser.FirstName ?? string.Empty;
+            user.LastName = updatedUser.LastName ?? string.Empty;
+            user.Email = updatedUser.Email;
+            user.PhoneNumber = updatedUser.PhoneNumber;
+
+            var result = await _userManager.UpdateAsync(user);
+            return result.Succeeded
+                ? null
+                : result.Errors.Select(e => e.Description).ToArray();
+        }
     }
 }

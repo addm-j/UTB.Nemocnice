@@ -29,6 +29,9 @@ namespace UTB.Nemocnice.Domain.Entities
         [ForeignKey(nameof(DepartmentId))]
         public virtual Department? Department { get; set; }
 
+        public int? UserId { get; set; }
+
+
         public virtual ICollection<Appointment> Appointments { get; set; }
         public virtual ICollection<MedicalRecord> MedicalRecords { get; set; }
 
