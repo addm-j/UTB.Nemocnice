@@ -18,8 +18,20 @@ namespace UTB.Nemocnice.Infrastructure.Repository
         {
             return await _context.MedicalRecords
                 .Include(m => m.Patient)
-                .Include(m => m.Doctor)
+                .Include(m => m.Doctor!)
+                    .ThenInclude(d => d.Department)
                 .Include(m => m.Appointment)
+                .OrderByDescending(m => m.Date)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<MedicalRecord>> GetByPatientIdAsync(int patientId)
+        {
+            return await _context.MedicalRecords
+                .Include(m => m.Doctor!)
+                    .ThenInclude(d => d.Department)
+                .Include(m => m.Appointment)
+                .Where(m => m.PatientId == patientId)
                 .OrderByDescending(m => m.Date)
                 .ToListAsync();
         }

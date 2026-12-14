@@ -63,5 +63,10 @@ namespace UTB.Nemocnice.Application.Implementation
             }
             return false;
         }
+
+        public async Task<IEnumerable<MedicalRecord>> SelectByPatientId(int patientId)
+        {
+            return await _medicalRecordRepository.GetByPatientIdAsync(patientId);
+        }
     }
 }

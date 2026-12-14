@@ -7,5 +7,6 @@ namespace UTB.Nemocnice.Domain.Interfaces.Repository
     public interface IVaccinationRepository : IRepository<Vaccination>
     {
         Task<IEnumerable<Vaccination>> GetAllWithPatientAsync();
+        Task<IEnumerable<Vaccination>> GetByPatientIdAsync(int patientId);
     }
 }

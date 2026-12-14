@@ -21,5 +21,13 @@ namespace UTB.Nemocnice.Infrastructure.Repository
                 .OrderByDescending(v => v.DateGiven)
                 .ToListAsync();
         }
+
+        public async Task<IEnumerable<Vaccination>> GetByPatientIdAsync(int patientId)
+        {
+            return await _context.Vaccinations
+                .Where(v => v.PatientId == patientId)
+                .OrderByDescending(v => v.DateGiven)
+                .ToListAsync();
+        }
     }
 }

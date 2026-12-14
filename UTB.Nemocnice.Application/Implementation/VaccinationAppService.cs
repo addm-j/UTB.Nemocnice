@@ -57,5 +57,10 @@ namespace UTB.Nemocnice.Application.Implementation
             }
             return false;
         }
+
+        public async Task<IEnumerable<Vaccination>> SelectByPatientId(int patientId)
+        {
+            return await _vaccinationRepository.GetByPatientIdAsync(patientId);
+        }
     }
 }

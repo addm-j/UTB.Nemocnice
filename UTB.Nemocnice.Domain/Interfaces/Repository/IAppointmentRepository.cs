@@ -7,5 +7,7 @@ namespace UTB.Nemocnice.Domain.Interfaces.Repository
     public interface IAppointmentRepository : IRepository<Appointment>
     {
         Task<IEnumerable<Appointment>> GetAllWithDetailsAsync();
+        Task<IEnumerable<Appointment>> GetAvailableAsync();
+        Task<IEnumerable<Appointment>> GetByPatientIdAsync(int patientId);
     }
 }

@@ -63,7 +63,20 @@
                                 <a class="nav-link text-dark" asp-area="Admin" asp-controller="MedicalRecord" asp-action="Select">Lékařské záznamy</a>
                             </li>
                         }
+
+                        @* Odkazy viditelné pouze pro Pacienta *@
+                        @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole(nameof(Roles.Patient)))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Reservation" asp-action="Index">Rezervace termínů</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="MyCard" asp-action="Index">Moje karta</a>
+                            </li>
+                        }
                     </ul>
+
+
 
                     <ul class="navbar-nav">
                         @* Nepřihlášení uživatelé *@

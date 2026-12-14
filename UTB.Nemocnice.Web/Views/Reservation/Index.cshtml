@@ -1,0 +1,168 @@
+﻿@model UTB.Nemocnice.Application.ViewModels.ReservationViewModel
+@using UTB.Nemocnice.Domain.Entities.Enums
+
+@{
+    ViewData["Title"] = "Rezervace termínů";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p class="text-muted">Vyberte si volný termín vyšetření, kontroly nebo očkování.</p>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (ViewBag.MissingPatientCard == true)
+{
+    <div class="alert alert-warning">
+        Váš uživatelský účet zatím není propojen s kartou pacienta. Kontaktujte prosím recepci nebo administrátora nemocnice.
+    </div>
+    return;
+}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-light">
+        <strong>Filtrovat volné termíny</strong>
+    </div>
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label asp-for="SelectedDepartmentId" class="form-label">Oddělení</label>
+                <select asp-for="SelectedDepartmentId" asp-items="ViewBag.Departments" class="form-select">
+                    <option value="">-- Všechna oddělení --</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="SelectedDoctorId" class="form-label">Lékař</label>
+                <select asp-for="SelectedDoctorId" asp-items="ViewBag.Doctors" class="form-select">
+                    <option value="">-- Všichni lékaři --</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="SelectedType" class="form-label">Typ termínu</label>
+                <select asp-for="SelectedType" asp-items="Html.GetEnumSelectList<AppointmentType>()" class="form-select">
+                    <option value="">-- Všechny typy --</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100">Filtrovat</button>
+                <a asp-action="Index" class="btn btn-outline-secondary" title="Zrušit filtr">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h3 class="mb-3">Volné termíny k rezervaci</h3>
+
+@if (Model.AvailableAppointments.Count > 0)
+{
+    <div class="table-responsive mb-5">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Datum a čas</th>
+                    <th>Oddělení</th>
+                    <th>Lékař</th>
+                    <th>Typ</th>
+                    <th class="text-end">Akce</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.AvailableAppointments)
+                {
+                    <tr>
+                        <td><strong>@item.DateTime.ToString("dd.MM.yyyy HH:mm")</strong></td>
+                        <td>@(item.Doctor?.Department?.Name ?? "-")</td>
+                        <td>
+                            @if (item.Doctor != null)
+                            {
+                                <span>MUDr. @item.Doctor.FirstName @item.Doctor.LastName</span>
+                                <small class="text-muted d-block">@item.Doctor.Specialization</small>
+                            }
+                            else
+                            {
+                                <span>-</span>
+                            }
+                        </td>
+                        <td><span class="badge bg-info text-dark">@Html.DisplayFor(_ => item.Type)</span></td>
+                        <td class="text-end">
+                            <form asp-action="Reserve" method="post" class="d-inline">
+                                <input type="hidden" name="appointmentId" value="@item.Id" />
+                                <button type="submit" class="btn btn-success btn-sm">Rezervovat</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-info mb-5">
+        Pro zvolená kritéria nejsou momentálně vypsány žádné volné termíny.
+    </div>
+}
+
+<h3 class="mb-3">Moje rezervace</h3>
+
+@if (Model.MyAppointments.Count > 0)
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Datum a čas</th>
+                    <th>Oddělení</th>
+                    <th>Lékař</th>
+                    <th>Typ</th>
+                    <th>Stav</th>
+                    <th class="text-end">Akce</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.MyAppointments)
+                {
+                    string badgeClass = item.Status switch
+                    {
+                        AppointmentStatus.Rezervovano => "bg-primary",
+                        AppointmentStatus.Dokonceno => "bg-secondary",
+                        AppointmentStatus.Zruseno => "bg-danger",
+                        _ => "bg-success"
+                    };
+
+                    <tr>
+                        <td>@item.DateTime.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@(item.Doctor?.Department?.Name ?? "-")</td>
+                        <td>@(item.Doctor != null ? $"MUDr. {item.Doctor.FirstName} {item.Doctor.LastName}" : "-")</td>
+                        <td>@Html.DisplayFor(_ => item.Type)</td>
+                        <td><span class="badge @badgeClass">@Html.DisplayFor(_ => item.Status)</span></td>
+                        <td class="text-end">
+                            @if (item.Status == AppointmentStatus.Rezervovano && item.DateTime >= DateTime.Now)
+                            {
+                                <form asp-action="Cancel" method="post" class="d-inline" onsubmit="return confirm('Opravdu chcete tuto rezervaci zrušit?');">
+                                    <input type="hidden" name="appointmentId" value="@item.Id" />
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Zrušit rezervaci</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">-</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p class="text-muted">Zatím nemáte žádné rezervované ani proběhlé termíny.</p>
+}

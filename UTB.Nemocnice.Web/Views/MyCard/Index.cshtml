@@ -1,0 +1,137 @@
+﻿@model UTB.Nemocnice.Application.ViewModels.PatientCardViewModel
+
+@{
+    ViewData["Title"] = "Moje zdravotní karta";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p class="text-muted">Přehled vašich identifikačních údajů, lékařských zpráv, předepsaných léků a očkování.</p>
+
+@if (ViewBag.MissingPatientCard == true)
+{
+    <div class="alert alert-warning">
+        Váš uživatelský účet zatím není propojen s kartou pacienta. Kontaktujte prosím recepci nebo administrátora nemocnice.
+    </div>
+    return;
+}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <strong>Identifikační údaje pacienta</strong>
+        <a asp-controller="Profile" asp-action="Index" class="btn btn-light btn-sm">Upravit údaje</a>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3 mb-2">
+                <span class="text-muted d-block small">Jméno a příjmení</span>
+                <strong>@Model.Patient.FirstName @Model.Patient.LastName</strong>
+            </div>
+            <div class="col-md-3 mb-2">
+                <span class="text-muted d-block small">Datum narození</span>
+                <strong>@Model.Patient.BirthDate.ToString("dd.MM.yyyy")</strong>
+            </div>
+            <div class="col-md-3 mb-2">
+                <span class="text-muted d-block small">Číslo pojištěnce</span>
+                <strong>@Model.Patient.InsuranceNumber</strong>
+            </div>
+            <div class="col-md-3 mb-2">
+                <span class="text-muted d-block small">Objednání k lékaři</span>
+                <a asp-controller="Reservation" asp-action="Index" class="btn btn-outline-primary btn-sm">Rezervovat termín</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mb-3">Lékařské záznamy a předepsaná léčba</h3>
+
+@if (Model.MedicalRecords.Count > 0)
+{
+    <div class="row row-cols-1 g-3 mb-5">
+        @foreach (var record in Model.MedicalRecords)
+        {
+            <div class="col">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-light d-flex justify-content-between flex-wrap">
+                        <span>
+                            <strong>@record.Date.ToString("dd.MM.yyyy HH:mm")</strong>
+                            @if (record.Doctor != null)
+                            {
+                                <span class="ms-2">– MUDr. @record.Doctor.FirstName @record.Doctor.LastName (@record.Doctor.Specialization)</span>
+                            }
+                        </span>
+                        @if (record.Doctor?.Department != null)
+                        {
+                            <span class="badge bg-secondary">@record.Doctor.Department.Name</span>
+                        }
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-2"><strong>Diagnóza:</strong> @record.Diagnosis</p>
+                        <p class="mb-2">
+                            <strong>Předepsané léky / léčba:</strong>
+                            @(string.IsNullOrWhiteSpace(record.Prescription) ? "Bez medikace" : record.Prescription)
+                        </p>
+                        @if (!string.IsNullOrWhiteSpace(record.Notes))
+                        {
+                            <p class="mb-0 text-muted"><strong>Poznámky lékaře:</strong> @record.Notes</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info mb-5">
+        V kartě zatím nemáte žádné lékařské záznamy.
+    </div>
+}
+
+<h3 class="mb-3">Očkovací průkaz</h3>
+
+@if (Model.Vaccinations.Count > 0)
+{
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Název vakcíny</th>
+                    <th>Datum podání</th>
+                    <th>Další dávka / přeočkování</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var vac in Model.Vaccinations)
+                {
+                    <tr>
+                        <td><strong>@vac.VaccineName</strong></td>
+                        <td>@vac.DateGiven.ToString("dd.MM.yyyy")</td>
+                        <td>
+                            @if (vac.NextDoseDate.HasValue)
+                            {
+                                bool isDueSoon = vac.NextDoseDate.Value.Date <= DateTime.Today.AddDays(30);
+                                <span class="@(isDueSoon ? "text-danger fw-bold" : "")">
+                                    @vac.NextDoseDate.Value.ToString("dd.MM.yyyy")
+                                </span>
+                                @if (isDueSoon)
+                                {
+                                    <span class="badge bg-warning text-dark ms-2">Blíží se termín</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted">Nevyžaduje další dávku</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        Zatím nemáte evidováno žádné očkování.
+    </div>
+}

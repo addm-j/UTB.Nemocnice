@@ -11,5 +11,6 @@ namespace UTB.Nemocnice.Application.Abstraction
         Task Create(MedicalRecord medicalRecord);
         Task<bool> Edit(MedicalRecord medicalRecord);
         Task<bool> Delete(int id);
+        Task<IEnumerable<MedicalRecord>> SelectByPatientId(int patientId);
     }
 }

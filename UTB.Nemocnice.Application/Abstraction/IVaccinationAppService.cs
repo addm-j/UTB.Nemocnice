@@ -11,5 +11,6 @@ namespace UTB.Nemocnice.Application.Abstraction
         Task Create(Vaccination vaccination);
         Task<bool> Edit(Vaccination vaccination);
         Task<bool> Delete(int id);
+        Task<IEnumerable<Vaccination>> SelectByPatientId(int patientId);
     }
 }
