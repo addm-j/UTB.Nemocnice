@@ -17,5 +17,12 @@ namespace UTB.Nemocnice.Infrastructure.Repository
             return await _context.Patients
                 .FirstOrDefaultAsync(p => p.UserId == userId);
         }
+
+        public async Task<Patient?> GetByInsuranceNumberAsync(string insuranceNumber)
+        {
+            string normalized = insuranceNumber.Trim();
+            return await _context.Patients
+                .FirstOrDefaultAsync(p => p.InsuranceNumber == normalized);
+        }
     }
 }

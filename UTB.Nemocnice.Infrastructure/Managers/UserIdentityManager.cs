@@ -137,5 +137,51 @@ namespace UTB.Nemocnice.Infrastructure.Managers
                 ? null
                 : result.Errors.Select(e => e.Description).ToArray();
         }
+
+        public async Task<string[]?> UpdateUserNameFieldsAsync(int userId, string firstName, string lastName)
+        {
+            var user = await _userManager.FindByIdAsync(userId.ToString());
+            if (user == null)
+            {
+                return null;
+            }
+
+            user.FirstName = firstName;
+            user.LastName = lastName;
+
+            var result = await _userManager.UpdateAsync(user);
+            return result.Succeeded
+                ? null
+                : result.Errors.Select(e => e.Description).ToArray();
+        }
+
+        public async Task<string[]?> CreateUserWithRoleAsync(IUser newUser, string password, Roles role)
+        {
+            User identityUser = new User
+            {
+                UserName = newUser.UserName,
+                Email = newUser.Email,
+                FirstName = newUser.FirstName ?? string.Empty,
+                LastName = newUser.LastName ?? string.Empty,
+                PhoneNumber = newUser.PhoneNumber
+            };
+
+            IdentityResult createResult = await _userManager.CreateAsync(identityUser, password);
+            if (!createResult.Succeeded)
+            {
+                return createResult.Errors.Select(e => e.Description).ToArray();
+            }
+
+            newUser.Id = identityUser.Id;
+
+            IdentityResult roleResult = await _userManager.AddToRoleAsync(identityUser, role.ToString());
+            if (!roleResult.Succeeded)
+            {
+                await _userManager.DeleteAsync(identityUser);
+                return roleResult.Errors.Select(e => e.Description).ToArray();
+            }
+
+            return null;
+        }
     }
 }

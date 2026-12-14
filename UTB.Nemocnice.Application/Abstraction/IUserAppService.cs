@@ -8,6 +8,7 @@ namespace UTB.Nemocnice.Application.Abstraction
     {
         Task<IList<UserViewModel>> SelectAll();
         Task<EditUserViewModel?> SelectById(int id);
+        Task<string[]?> Create(CreateUserViewModel model);
         Task<string[]?> Edit(EditUserViewModel model);
         Task<string[]?> Delete(int id);
     }

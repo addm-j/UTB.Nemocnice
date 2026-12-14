@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using UTB.Nemocnice.Application.Abstraction;
 using UTB.Nemocnice.Domain.Entities;
+using UTB.Nemocnice.Domain.Interfaces.Managers;
 using UTB.Nemocnice.Domain.Interfaces.Repository;
 
 namespace UTB.Nemocnice.Application.Implementation
@@ -9,10 +10,12 @@ namespace UTB.Nemocnice.Application.Implementation
     public class DoctorAppService : IDoctorAppService
     {
         private readonly IDoctorRepository _doctorRepository;
+        private readonly IUserManager _userManager;
 
-        public DoctorAppService(IDoctorRepository doctorRepository)
+        public DoctorAppService(IDoctorRepository doctorRepository, IUserManager userManager)
         {
             _doctorRepository = doctorRepository;
+            _userManager = userManager;
         }
 
         public async Task<IEnumerable<Doctor>> SelectAll()
@@ -34,6 +37,11 @@ namespace UTB.Nemocnice.Application.Implementation
         {
             await _doctorRepository.AddAsync(doctor);
             await _doctorRepository.SaveChangesAsync();
+
+            if (doctor.UserId.HasValue)
+            {
+                await _userManager.UpdateUserNameFieldsAsync(doctor.UserId.Value, doctor.FirstName, doctor.LastName);
+            }
         }
 
         public async Task<bool> Edit(Doctor doctor)
@@ -48,8 +56,16 @@ namespace UTB.Nemocnice.Application.Implementation
             existing.LastName = doctor.LastName;
             existing.Specialization = doctor.Specialization;
             existing.DepartmentId = doctor.DepartmentId;
+            existing.UserId = doctor.UserId;
 
-            return await _doctorRepository.SaveChangesAsync();
+            bool saved = await _doctorRepository.SaveChangesAsync();
+
+            if (saved && existing.UserId.HasValue)
+            {
+                await _userManager.UpdateUserNameFieldsAsync(existing.UserId.Value, existing.FirstName, existing.LastName);
+            }
+
+            return saved;
         }
 
         public async Task<bool> Delete(int id)

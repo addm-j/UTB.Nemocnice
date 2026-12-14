@@ -2,8 +2,10 @@
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using UTB.Nemocnice.Application.Abstraction;
 using UTB.Nemocnice.Application.ViewModels;
+using UTB.Nemocnice.Domain.Entities;
 using UTB.Nemocnice.Domain.Entities.Enums;
 
 namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
@@ -13,10 +15,12 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
     public class UserController : Controller
     {
         private readonly IUserAppService _userAppService;
+        private readonly IDepartmentAppService _departmentAppService;
 
-        public UserController(IUserAppService userAppService)
+        public UserController(IUserAppService userAppService, IDepartmentAppService departmentAppService)
         {
             _userAppService = userAppService;
+            _departmentAppService = departmentAppService;
         }
 
         [HttpGet]
@@ -24,6 +28,59 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
         {
             var users = await _userAppService.SelectAll();
             return View(users);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            await SetDepartmentsSelectList();
+            return View(new CreateUserViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(CreateUserViewModel model)
+        {
+            if (model.Role == Roles.Doctor)
+            {
+                if (string.IsNullOrWhiteSpace(model.Specialization))
+                {
+                    ModelState.AddModelError(nameof(model.Specialization), "Specializace je pro roli Lékař povinná.");
+                }
+                if (!model.DepartmentId.HasValue)
+                {
+                    ModelState.AddModelError(nameof(model.DepartmentId), "Vyberte oddělení lékaře.");
+                }
+            }
+            else if (model.Role == Roles.Patient)
+            {
+                if (!model.BirthDate.HasValue)
+                {
+                    ModelState.AddModelError(nameof(model.BirthDate), "Datum narození je pro roli Pacient povinné.");
+                }
+                if (string.IsNullOrWhiteSpace(model.InsuranceNumber))
+                {
+                    ModelState.AddModelError(nameof(model.InsuranceNumber), "Číslo pojištěnce je pro roli Pacient povinné.");
+                }
+            }
+
+            if (ModelState.IsValid)
+            {
+                string[]? errors = await _userAppService.Create(model);
+                if (errors == null || errors.Length == 0)
+                {
+                    TempData["SuccessMessage"] = $"Uživatel „{model.UserName}“ byl úspěšně vytvořen.";
+                    return RedirectToAction(nameof(Select));
+                }
+
+                foreach (string error in errors)
+                {
+                    ModelState.AddModelError(string.Empty, error);
+                }
+            }
+
+            await SetDepartmentsSelectList(model.DepartmentId);
+            return View(model);
         }
 
         [HttpGet]
@@ -88,6 +145,12 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
         {
             string? currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             return int.TryParse(currentUserId, out int parsedId) && parsedId == userId;
+        }
+
+        private async Task SetDepartmentsSelectList(int? selectedDepartmentId = null)
+        {
+            var departments = await _departmentAppService.SelectAll();
+            ViewBag.Departments = new SelectList(departments, nameof(Department.Id), nameof(Department.Name), selectedDepartmentId);
         }
     }
 }

@@ -1,0 +1,128 @@
+﻿@model UTB.Nemocnice.Application.ViewModels.CreateUserViewModel
+@using UTB.Nemocnice.Domain.Entities.Enums
+
+@{
+    ViewData["Title"] = "Vytvoření nového uživatele";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Role" class="control-label">Uživatelská role</label>
+                <select asp-for="Role" asp-items="Html.GetEnumSelectList<Roles>()" class="form-select" id="roleSelect"></select>
+                <span asp-validation-for="Role" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="UserName" class="control-label">Uživatelské jméno (login)</label>
+                <input asp-for="UserName" class="form-control" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="FirstName" class="control-label">Jméno</label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="LastName" class="control-label">Příjmení</label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Email" class="control-label">E-mail</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PhoneNumber" class="control-label">Telefon (nepovinné)</label>
+                <input asp-for="PhoneNumber" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Password" class="control-label">Heslo</label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="RepeatedPassword" class="control-label">Potvrzení hesla</label>
+                <input asp-for="RepeatedPassword" class="form-control" />
+                <span asp-validation-for="RepeatedPassword" class="text-danger"></span>
+            </div>
+
+            <div id="doctorFields" class="d-none border-top pt-3 mt-3">
+                <h5 class="mb-3">Údaje karty lékaře</h5>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Specialization" class="control-label">Specializace</label>
+                    <input asp-for="Specialization" class="form-control" />
+                    <span asp-validation-for="Specialization" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="DepartmentId" class="control-label">Oddělení</label>
+                    <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-select">
+                        <option value="">-- Vyberte oddělení --</option>
+                    </select>
+                    <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div id="patientFields" class="d-none border-top pt-3 mt-3">
+                <h5 class="mb-3">Údaje karty pacienta</h5>
+
+                <div class="form-group mb-3">
+                    <label asp-for="BirthDate" class="control-label">Datum narození</label>
+                    <input asp-for="BirthDate" type="date" class="form-control" />
+                    <span asp-validation-for="BirthDate" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="InsuranceNumber" class="control-label">Číslo pojištěnce</label>
+                    <input asp-for="InsuranceNumber" class="form-control" />
+                    <span asp-validation-for="InsuranceNumber" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Vytvořit uživatele" class="btn btn-primary" />
+                <a asp-action="Select" class="btn btn-secondary">Zpět na seznam</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        (function() {
+            const roleSelect = document.getElementById("roleSelect");
+            const doctorFields = document.getElementById("doctorFields");
+            const patientFields = document.getElementById("patientFields");
+            const doctorRoleValue = "@((int)Roles.Doctor)";
+            const patientRoleValue = "@((int)Roles.Patient)";
+
+            function toggleRoleFields() {
+                const selected = roleSelect.value;
+                doctorFields.classList.toggle("d-none", selected !== doctorRoleValue);
+                patientFields.classList.toggle("d-none", selected !== patientRoleValue);
+            }
+
+            roleSelect.addEventListener("change", toggleRoleFields);
+            toggleRoleFields();
+        })();
+    </script>
+}

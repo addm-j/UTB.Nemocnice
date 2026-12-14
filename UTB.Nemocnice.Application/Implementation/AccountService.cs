@@ -32,6 +32,18 @@ namespace UTB.Nemocnice.Application.Implementation
 
         public async Task<string[]?> Register(RegisterViewModel vm, Roles role = Roles.Patient)
         {
+            string normalizedInsuranceNumber = vm.InsuranceNumber.Trim();
+            Patient? existingPatient = null;
+
+            if (role == Roles.Patient)
+            {
+                existingPatient = await _patientRepository.GetByInsuranceNumberAsync(normalizedInsuranceNumber);
+                if (existingPatient != null && existingPatient.UserId.HasValue)
+                {
+                    return new[] { "Pacient s tímto číslem pojištěnce již má založený uživatelský účet." };
+                }
+            }
+
             UserRecord user = new UserRecord
             {
                 UserName = vm.Username,
@@ -44,16 +56,27 @@ namespace UTB.Nemocnice.Application.Implementation
 
             if ((errors == null || errors.Length == 0) && role == Roles.Patient)
             {
-                Patient patient = new Patient
+                if (existingPatient != null)
                 {
-                    FirstName = vm.FirstName,
-                    LastName = vm.LastName,
-                    BirthDate = vm.BirthDate,
-                    InsuranceNumber = vm.InsuranceNumber,
-                    UserId = user.Id
-                };
+                    existingPatient.FirstName = vm.FirstName;
+                    existingPatient.LastName = vm.LastName;
+                    existingPatient.BirthDate = vm.BirthDate;
+                    existingPatient.UserId = user.Id;
+                }
+                else
+                {
+                    Patient patient = new Patient
+                    {
+                        FirstName = vm.FirstName,
+                        LastName = vm.LastName,
+                        BirthDate = vm.BirthDate,
+                        InsuranceNumber = normalizedInsuranceNumber,
+                        UserId = user.Id
+                    };
 
-                await _patientRepository.AddAsync(patient);
+                    await _patientRepository.AddAsync(patient);
+                }
+
                 await _patientRepository.SaveChangesAsync();
             }
 

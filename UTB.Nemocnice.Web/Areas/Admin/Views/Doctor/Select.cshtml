@@ -3,6 +3,7 @@
 
 @{
     ViewData["Title"] = "Administrace lékařů";
+    var userLogins = ViewBag.UserLogins as IDictionary<int, string>;
 }
 
 <h1>@ViewData["Title"]</h1>
@@ -21,6 +22,7 @@
                 <th scope="col">Příjmení</th>
                 <th scope="col">Specializace</th>
                 <th scope="col">Oddělení</th>
+                <th scope="col">Uživatelský účet</th>
                 <th scope="col">Akce</th>
             </tr>
         </thead>
@@ -34,6 +36,9 @@
                     <td>@doctor.LastName</td>
                     <td>@doctor.Specialization</td>
                     <td>@(doctor.Department?.Name ?? "-")</td>
+                    <td>
+                        @(doctor.UserId.HasValue && userLogins != null && userLogins.TryGetValue(doctor.UserId.Value, out var login) ? login : "-")
+                    </td>
                     <td>
                         <a asp-action="Edit" asp-route-id="@doctor.Id" class="btn btn-warning btn-sm">Upravit</a>
                         <form asp-action="Delete" asp-route-id="@doctor.Id" method="post" class="d-inline" onsubmit="return confirmDelete();">

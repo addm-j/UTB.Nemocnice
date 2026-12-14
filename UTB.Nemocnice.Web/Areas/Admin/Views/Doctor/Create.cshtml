@@ -38,6 +38,14 @@
                 <span asp-validation-for="DepartmentId" class="text-danger"></span>
             </div>
 
+            <div class="form-group mb-3">
+                <label asp-for="UserId" class="control-label">Propojený uživatelský účet (nepovinné)</label>
+                <select asp-for="UserId" asp-items="ViewBag.Users" class="form-select">
+                    <option value="">-- Bez propojeného účtu --</option>
+                </select>
+                <span asp-validation-for="UserId" class="text-danger"></span>
+            </div>
+
             <div class="form-group">
                 <input type="submit" value="Vytvořit" class="btn btn-primary" />
                 <a asp-action="Select" class="btn btn-secondary">Zpět na seznam</a>
