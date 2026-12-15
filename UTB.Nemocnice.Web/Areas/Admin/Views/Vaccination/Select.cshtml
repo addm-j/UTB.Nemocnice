@@ -7,13 +7,27 @@
 
 <h1>@ViewData["Title"]</h1>
 
-<p>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <a asp-action="Create" class="btn btn-success">Zapsat nové očkování</a>
-</p>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="input-group" style="max-width: 340px;">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input type="search"
+                   class="form-control"
+                   placeholder="Hledat pacienta..."
+                   aria-label="Vyhledat očkování"
+                   data-table-search="#vaccinationsTable"
+                   data-search-cols="1"
+                   data-no-results="#vaccinationsNoResults" />
+        </div>
+    }
+</div>
 
 @if (Model != null && Model.Count > 0)
 {
-    <table class="table">
+    <table class="table" id="vaccinationsTable">
         <thead>
             <tr>
                 <th scope="col">@nameof(Vaccination.Id)</th>
@@ -44,6 +58,7 @@
             }
         </tbody>
     </table>
+    <p id="vaccinationsNoResults" class="text-muted d-none">Hledanému výrazu neodpovídá žádný záznam o očkování.</p>
 }
 else
 {

@@ -143,3 +143,46 @@
         <div class="alert alert-info">V systému zatím nejsou zařazeni žádní lékaři.</div>
     }
 </div>
+
+@* Jak probíhá objednání *@
+<div class="container">
+    <div class="card border-0 shadow-sm bg-light">
+        <div class="card-body p-4">
+            <h3 class="text-center mb-4">Jak probíhá online objednání</h3>
+            <div class="row text-center g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="fs-3 text-primary mb-2"><i class="bi bi-search"></i></div>
+                    <h5>1. Vyberte si odborníka</h5>
+                    <p class="text-muted small mb-0">Prohlédněte si oddělení nebo seznam našich specialistů a jejich volné termíny.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="fs-3 text-primary mb-2"><i class="bi bi-calendar2-plus"></i></div>
+                    <h5>2. Rezervujte termín</h5>
+                    <p class="text-muted small mb-0">Po přihlášení do pacientského účtu si jedním kliknutím zarezervujete vyhovující čas.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="fs-3 text-primary mb-2"><i class="bi bi-file-medical"></i></div>
+                    <h5>3. Vše přehledně v kartě</h5>
+                    <p class="text-muted small mb-0">Své nadcházející termíny, lékařské zprávy i očkování najdete kdykoli v sekci Moje karta.</p>
+                </div>
+            </div>
+            <div class="text-center">
+                @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole(nameof(Roles.Patient)))
+                {
+                    <a asp-area="Patient" asp-controller="Reservation" asp-action="Index" class="btn btn-primary">
+                        Přejít k rezervaci termínů
+                    </a>
+                }
+                else if (User.Identity == null || !User.Identity.IsAuthenticated)
+                {
+                    <a asp-area="Security" asp-controller="Account" asp-action="Register" class="btn btn-primary me-2">
+                        Vytvořit účet pacienta
+                    </a>
+                    <a asp-area="Security" asp-controller="Account" asp-action="Login" class="btn btn-outline-primary">
+                        Přihlásit se
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

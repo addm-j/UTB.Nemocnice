@@ -8,13 +8,27 @@
 
 <h1>@ViewData["Title"]</h1>
 
-<p>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <a asp-action="Create" class="btn btn-success">Vytvořit nového lékaře</a>
-</p>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="input-group" style="max-width: 340px;">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input type="search"
+                   class="form-control"
+                   placeholder="Hledat lékaře podle jména..."
+                   aria-label="Vyhledat lékaře"
+                   data-table-search="#doctorsTable"
+                   data-search-cols="1,2"
+                   data-no-results="#doctorsNoResults" />
+        </div>
+    }
+</div>
 
 @if (Model != null && Model.Count > 0)
 {
-    <table class="table">
+    <table class="table" id="doctorsTable">
         <thead>
             <tr>
                 <th scope="col">@nameof(Doctor.Id)</th>
@@ -49,6 +63,7 @@
             }
         </tbody>
     </table>
+    <p id="doctorsNoResults" class="text-muted d-none">Hledanému výrazu neodpovídá žádný lékař.</p>
 }
 else
 {
