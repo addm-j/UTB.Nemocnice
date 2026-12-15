@@ -1,0 +1,119 @@
+﻿@model DepartmentDetailViewModel
+
+@{
+    ViewData["Title"] = Model.Department.Name;
+}
+
+<div class="mb-4">
+    <div class="card shadow-sm border-0 bg-light">
+        <div class="card-body p-4">
+            <h1 class="display-6 text-primary mb-2">@Model.Department.Name</h1>
+            <p class="lead mb-0">
+                @(string.IsNullOrWhiteSpace(Model.Department.Description)
+                    ? "Popis tohoto oddělení zatím nebyl doplněn."
+                    : Model.Department.Description)
+            </p>
+        </div>
+    </div>
+</div>
+
+@* Sekce lékařů oddělení *@
+<div class="mb-5">
+    <h3 class="mb-3 border-bottom pb-2">Lékaři oddělení</h3>
+
+    @if (Model.Doctors.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+            @foreach (var doctor in Model.Doctors)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">MUDr. @doctor.FirstName @doctor.LastName</h5>
+                            <span class="badge bg-secondary">@doctor.Specialization</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">Na tomto oddělení zatím nejsou přiřazeni žádní lékaři.</div>
+    }
+</div>
+
+@* Sekce volných termínů na oddělení *@
+<div>
+    <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+        <h3 class="mb-0">Volné termíny</h3>
+        @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole(nameof(Roles.Patient)))
+        {
+            <a asp-area="Patient" asp-controller="Reservation" asp-action="Index" asp-route-selectedDepartmentId="@Model.Department.Id" class="btn btn-outline-primary btn-sm">
+                Otevřít v rezervačním systému
+            </a>
+        }
+    </div>
+
+    @if (Model.AvailableAppointments.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Datum a čas</th>
+                        <th>Lékař</th>
+                        <th>Typ termínu</th>
+                        <th class="text-end">Rezervace</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.AvailableAppointments)
+                    {
+                        <tr>
+                            <td><strong>@item.DateTime.ToString("dd.MM.yyyy HH:mm")</strong></td>
+                            <td>
+                                @if (item.Doctor != null)
+                                {
+                                    <span>MUDr. @item.Doctor.FirstName @item.Doctor.LastName</span>
+                                    <small class="text-muted d-block">@item.Doctor.Specialization</small>
+                                }
+                                else
+                                {
+                                    <span>-</span>
+                                }
+                            </td>
+                            <td><span class="badge bg-info text-dark">@Html.DisplayFor(_ => item.Type)</span></td>
+                            <td class="text-end">
+                                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                                {
+                                    if (User.IsInRole(nameof(Roles.Patient)))
+                                    {
+                                        <form asp-area="Patient" asp-controller="Reservation" asp-action="Reserve" method="post" class="d-inline">
+                                            <input type="hidden" name="appointmentId" value="@item.Id" />
+                                            <button type="submit" class="btn btn-success btn-sm">Rezervovat</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Rezervace pouze pro pacienty</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <a asp-area="Security" asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-sm">
+                                        Přihlásit se k rezervaci
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">Na tomto oddělení momentálně nejsou vypsány žádné volné termíny.</div>
+    }
+</div>

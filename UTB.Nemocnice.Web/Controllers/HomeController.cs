@@ -21,6 +21,18 @@ namespace UTB.Nemocnice.Web.Controllers
             return View(viewModel);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> DepartmentDetail(int id)
+        {
+            var viewModel = await _homeService.GetDepartmentDetailViewModel(id);
+            if (viewModel == null)
+            {
+                return NotFound();
+            }
+
+            return View(viewModel);
+        }
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

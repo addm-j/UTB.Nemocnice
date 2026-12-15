@@ -24,7 +24,7 @@
                             <p class="card-text">@department.Description</p>
                         </div>
                         <div class="card-footer bg-transparent border-top-0">
-                            <a href="#" class="btn btn-outline-primary btn-sm">Zobrazit více</a>
+                            <a asp-controller="Home" asp-action="DepartmentDetail" asp-route-id="@department.Id" class="btn btn-outline-primary btn-sm">Zobrazit více</a>
                         </div>
                     </div>
                 </div>
