@@ -1,4 +1,4 @@
-﻿@model UTB.Nemocnice.Domain.Entities.MedicalRecord
+﻿@model UTB.Nemocnice.Application.ViewModels.MedicalRecordViewModel
 
 @{
     ViewData["Title"] = "Úprava lékařského záznamu";
@@ -9,8 +9,10 @@
 <hr />
 <div class="row">
     <div class="col-md-6">
-        <form asp-action="Edit" method="post">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
             <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="AttachmentPath" />
+            <input type="hidden" asp-for="AttachmentFileName" />
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="form-group mb-3">
@@ -55,6 +57,36 @@
                 <label asp-for="Notes" class="control-label">Podrobné poznámky lékaře</label>
                 <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
                 <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Attachment" class="control-label">Příloha (nepovinné)</label>
+
+                @if (!string.IsNullOrWhiteSpace(Model.AttachmentPath))
+                {
+                    <div class="alert alert-light border d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 mb-2">
+                        <div>
+                            <i class="bi bi-paperclip"></i>
+                            <a href="@Model.AttachmentPath" target="_blank" rel="noopener">
+                                @(Model.AttachmentFileName ?? "Zobrazit stávající přílohu")
+                            </a>
+                        </div>
+                        <div class="form-check mb-0">
+                            <input asp-for="RemoveAttachment" class="form-check-input" />
+                            <label asp-for="RemoveAttachment" class="form-check-label text-danger">
+                                Odstranit přílohu
+                            </label>
+                        </div>
+                    </div>
+                }
+
+                <input asp-for="Attachment" type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+                <div class="form-text">
+                    @(string.IsNullOrWhiteSpace(Model.AttachmentPath)
+                        ? "Povolené formáty: PDF, JPG, PNG, DOC, DOCX (max. 10 MB)."
+                        : "Nahráním nového souboru nahradíte stávající přílohu (max. 10 MB).")
+                </div>
+                <span asp-validation-for="Attachment" class="text-danger"></span>
             </div>
 
             <div class="form-group">

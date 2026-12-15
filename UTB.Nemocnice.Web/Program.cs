@@ -12,6 +12,9 @@ using UTB.Nemocnice.Infrastructure.Identity;
 using UTB.Nemocnice.Infrastructure.Managers;
 using UTB.Nemocnice.Infrastructure.Repository;
 using UTB.Nemocnice.Web.Validations.Providers;
+using UTB.Nemocnice.Domain.Storage;
+using UTB.Nemocnice.Infrastructure.Storage;
+using UTB.Nemocnice.Web.File.Providers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -48,6 +51,11 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 
+builder.Services.AddControllersWithViews(options =>
+{
+    options.ModelBinderProviders.Insert(0, new FileModelBinderProvider());
+});
+
 builder.Services.AddSingleton<ValidationAttributeAdapterProvider>();
 builder.Services.AddSingleton<IValidationAttributeAdapterProvider, ClientValidationAttributeAdapterProvider>();
 
@@ -73,6 +81,12 @@ builder.Services.AddScoped<UTB.Nemocnice.Application.Abstraction.IHomeService, U
 builder.Services.AddScoped<IAccountManager, AccountIdentityManager>();
 builder.Services.AddScoped<IAccountService, AccountService>();
 
+builder.Services.AddScoped<IFileStorage>(serviceProvider =>
+{
+    var env = serviceProvider.GetService<IWebHostEnvironment>();
+    string webRootPath = env?.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+    return new FileStorage(webRootPath);
+});
 
 var app = builder.Build();
 
@@ -85,6 +99,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();

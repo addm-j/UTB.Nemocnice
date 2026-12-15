@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using UTB.Nemocnice.Application.Abstraction;
-using UTB.Nemocnice.Domain.Entities;
+using UTB.Nemocnice.Application.ViewModels;
 using UTB.Nemocnice.Domain.Entities.Enums;
 
 namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
@@ -42,7 +42,7 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
         public async Task<IActionResult> Create()
         {
             await SetSelectLists();
-            var model = new MedicalRecord
+            var model = new MedicalRecordViewModel
             {
                 Date = DateTime.Now
             };
@@ -51,38 +51,38 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(MedicalRecord medicalRecord)
+        public async Task<IActionResult> Create(MedicalRecordViewModel model)
         {
             if (ModelState.IsValid)
             {
-                await _medicalRecordAppService.Create(medicalRecord);
+                await _medicalRecordAppService.Create(model);
                 return RedirectToAction(nameof(Select));
             }
 
-            await SetSelectLists(medicalRecord.PatientId, medicalRecord.DoctorId, medicalRecord.AppointmentId);
-            return View(medicalRecord);
+            await SetSelectLists(model.PatientId, model.DoctorId, model.AppointmentId);
+            return View(model);
         }
 
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
-            var medicalRecord = await _medicalRecordAppService.SelectById(id);
-            if (medicalRecord == null)
+            var model = await _medicalRecordAppService.SelectViewModelById(id);
+            if (model == null)
             {
                 return NotFound();
             }
 
-            await SetSelectLists(medicalRecord.PatientId, medicalRecord.DoctorId, medicalRecord.AppointmentId);
-            return View(medicalRecord);
+            await SetSelectLists(model.PatientId, model.DoctorId, model.AppointmentId);
+            return View(model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(MedicalRecord medicalRecord)
+        public async Task<IActionResult> Edit(MedicalRecordViewModel model)
         {
             if (ModelState.IsValid)
             {
-                bool edited = await _medicalRecordAppService.Edit(medicalRecord);
+                bool edited = await _medicalRecordAppService.Edit(model);
                 if (!edited)
                 {
                     return NotFound();
@@ -90,8 +90,8 @@ namespace UTB.Nemocnice.Web.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Select));
             }
 
-            await SetSelectLists(medicalRecord.PatientId, medicalRecord.DoctorId, medicalRecord.AppointmentId);
-            return View(medicalRecord);
+            await SetSelectLists(model.PatientId, model.DoctorId, model.AppointmentId);
+            return View(model);
         }
 
         [HttpPost]

@@ -36,6 +36,7 @@
                 <th scope="col">Lékař</th>
                 <th scope="col">Diagnóza</th>
                 <th scope="col">Předpis / léčba</th>
+                <th scope="col">Příloha</th>
                 <th scope="col">Akce</th>
             </tr>
         </thead>
@@ -50,6 +51,18 @@
                     <td>@(record.Doctor != null ? $"MUDr. {record.Doctor.FirstName} {record.Doctor.LastName}" : "-")</td>
                     <td>@record.Diagnosis</td>
                     <td>@(string.IsNullOrWhiteSpace(record.Prescription) ? "-" : record.Prescription)</td>
+                    <td>
+                        @if (!string.IsNullOrWhiteSpace(record.AttachmentPath))
+                        {
+                            <a href="@record.AttachmentPath" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm" title="@record.AttachmentFileName">
+                                <i class="bi bi-paperclip"></i> @(record.AttachmentFileName ?? "Příloha")
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
                     <td>
                         <a asp-action="Edit" asp-route-id="@record.Id" class="btn btn-warning btn-sm">Upravit</a>
                         <form asp-action="Delete" asp-route-id="@record.Id" method="post" class="d-inline" onsubmit="return confirmDelete();">

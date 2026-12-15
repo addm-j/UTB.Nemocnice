@@ -19,4 +19,8 @@
     <ProjectReference Include="..\UTB.Nemocnice.Infrastructure\UTB.Nemocnice.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Services\" />
+  </ItemGroup>
+
 </Project>

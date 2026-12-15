@@ -72,7 +72,15 @@
                         </p>
                         @if (!string.IsNullOrWhiteSpace(record.Notes))
                         {
-                            <p class="mb-0 text-muted"><strong>Poznámky lékaře:</strong> @record.Notes</p>
+                            <p class="mb-2 text-muted"><strong>Poznámky lékaře:</strong> @record.Notes</p>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(record.AttachmentPath))
+                        {
+                            <div class="mt-2">
+                                <a href="@record.AttachmentPath" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-paperclip"></i> @(record.AttachmentFileName ?? "Otevřít přílohu")
+                                </a>
+                            </div>
                         }
                     </div>
                 </div>
