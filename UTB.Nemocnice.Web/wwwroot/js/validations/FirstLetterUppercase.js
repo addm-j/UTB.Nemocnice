@@ -1,4 +1,3 @@
-// Definice klientského validátoru pro FirstLetterUppercase
 $.validator.addMethod("firstletteruppercase", function (value, element) {
     if (this.optional(element)) {
         return true;

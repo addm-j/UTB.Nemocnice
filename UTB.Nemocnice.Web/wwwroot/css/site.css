@@ -36,3 +36,18 @@ body {
         margin-top: 0;
     }
 }
+
+.navbar .navbar-nav {
+    gap: 0.25rem;
+}
+
+.navbar .nav-link {
+    border-radius: 50rem;
+    padding: 0.45rem 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .dropdown:hover > .nav-link {
+    background-color: #e9ecef;
+}
