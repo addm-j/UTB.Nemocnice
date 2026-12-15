@@ -3,16 +3,46 @@
     ViewData["Title"] = "Domovská stránka";
 }
 
-<div class="text-center mb-5">
+<div class="text-center mb-4">
     <h1 class="display-4">Vítejte v Nemocničním informačním systému</h1>
-    <p>Vaše zdraví, naše priorita.</p>
+    <p class="lead text-muted">Vaše zdraví, naše priorita.</p>
+</div>
+
+@* Statistiky nemocnice *@
+<div class="container mb-5">
+    <div class="row g-3 text-center">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-light h-100">
+                <div class="card-body py-3">
+                    <div class="fs-2 fw-bold text-primary">@Model.TotalDepartmentsCount</div>
+                    <div class="text-muted">Odborných oddělení</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-light h-100">
+                <div class="card-body py-3">
+                    <div class="fs-2 fw-bold text-primary">@Model.TotalDoctorsCount</div>
+                    <div class="text-muted">Zkušených specialistů</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-light h-100">
+                <div class="card-body py-3">
+                    <div class="fs-2 fw-bold text-success">@Model.AvailableAppointmentsCount</div>
+                    <div class="text-muted">Volných termínů k objednání</div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 @* Sekce pro Oddělení *@
 <div class="container mb-5">
     <h2 class="mb-4 border-bottom pb-2">Naše oddělení</h2>
 
-    @if (Model != null && Model.Departments != null && Model.Departments.Any())
+    @if (Model.Departments.Any())
     {
         <div class="row row-cols-1 row-cols-md-3 g-4">
             @foreach (var department in Model.Departments)
@@ -24,7 +54,9 @@
                             <p class="card-text">@department.Description</p>
                         </div>
                         <div class="card-footer bg-transparent border-top-0">
-                            <a asp-controller="Home" asp-action="DepartmentDetail" asp-route-id="@department.Id" class="btn btn-outline-primary btn-sm">Zobrazit více</a>
+                            <a asp-controller="Home" asp-action="DepartmentDetail" asp-route-id="@department.Id" class="btn btn-outline-primary btn-sm">
+                                Zobrazit více
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -37,34 +69,73 @@
     }
 </div>
 
-@* Sekce pro Lékaře *@
-<div class="container">
-    <h2 class="mb-4 border-bottom pb-2">Naši specialisté</h2>
+@* Sekce pro Vybrané specialisty *@
+<div class="container mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+        <h2 class="mb-0">Naši specialisté</h2>
+        @if (Model.TotalDoctorsCount > 0)
+        {
+            <a asp-controller="Home" asp-action="Doctors" class="btn btn-outline-primary btn-sm">
+                Zobrazit všechny specialisty (@Model.TotalDoctorsCount)
+            </a>
+        }
+    </div>
 
-    @if (Model != null && Model.Doctors != null && Model.Doctors.Any())
+    @if (Model.Doctors.Any())
     {
-        <div class="table-responsive">
-            <table class="table table-hover align-middle">
-                <thead class="table-light">
-                    <tr>
-                        <th>Jméno lékaře</th>
-                        <th>Specializace</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var doctor in Model.Doctors)
-                    {
-                        <tr>
-                            <td>
-                                <strong>MUDr. @doctor.FirstName @doctor.LastName</strong>
-                            </td>
-                            <td>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            @foreach (var doctor in Model.Doctors)
+            {
+                bool hasSlots = Model.AvailableSlotsByDoctor.TryGetValue(doctor.Id, out int slotsCount) && slotsCount > 0;
+                bool hasNextDate = Model.NextAvailableDateByDoctor.TryGetValue(doctor.Id, out DateTime nextDate);
+
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">MUDr. @doctor.FirstName @doctor.LastName</h5>
+                            <p class="mb-2">
                                 <span class="badge bg-secondary">@doctor.Specialization</span>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+                            </p>
+                            <p class="card-text small text-muted mb-2">
+                                <i class="bi bi-hospital"></i> @(doctor.Department?.Name ?? "Oddělení neuvedeno")
+                            </p>
+
+                            @if (hasSlots && hasNextDate)
+                            {
+                                <p class="card-text small text-success mb-0">
+                                    <i class="bi bi-calendar-check"></i> Nejbližší termín: <strong>@nextDate.ToString("dd.MM. HH:mm")</strong>
+                                </p>
+                            }
+                            else
+                            {
+                                <p class="card-text small text-muted mb-0">
+                                    Momentálně bez volných termínů
+                                </p>
+                            }
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole(nameof(Roles.Patient)))
+                            {
+                                <a asp-area="Patient" asp-controller="Reservation" asp-action="Index" asp-route-selectedDoctorId="@doctor.Id" class="btn btn-success btn-sm w-100">
+                                    Objednat se
+                                </a>
+                            }
+                            else if (User.Identity == null || !User.Identity.IsAuthenticated)
+                            {
+                                <a asp-area="Security" asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-sm w-100">
+                                    Přihlásit k objednání
+                                </a>
+                            }
+                            else if (doctor.DepartmentId > 0)
+                            {
+                                <a asp-controller="Home" asp-action="DepartmentDetail" asp-route-id="@doctor.DepartmentId" class="btn btn-outline-secondary btn-sm w-100">
+                                    Detail oddělení
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
         </div>
     }
     else

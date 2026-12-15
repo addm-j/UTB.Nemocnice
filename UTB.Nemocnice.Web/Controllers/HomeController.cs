@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Diagnostics;
 using UTB.Nemocnice.Application.Abstraction;
 using UTB.Nemocnice.Application.ViewModels;
+using UTB.Nemocnice.Domain.Entities;
 using UTB.Nemocnice.Web.Models;
 
 namespace UTB.Nemocnice.Web.Controllers
@@ -9,10 +11,12 @@ namespace UTB.Nemocnice.Web.Controllers
     public class HomeController : Controller
     {
         private readonly IHomeService _homeService;
+        private readonly IDepartmentAppService _departmentAppService;
 
-        public HomeController(IHomeService homeService)
+        public HomeController(IHomeService homeService, IDepartmentAppService departmentAppService)
         {
             _homeService = homeService;
+            _departmentAppService = departmentAppService;
         }
 
         public async Task<IActionResult> Index()
@@ -30,6 +34,16 @@ namespace UTB.Nemocnice.Web.Controllers
                 return NotFound();
             }
 
+            return View(viewModel);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Doctors(int? selectedDepartmentId, string? searchQuery, bool onlyWithAvailableSlots = false)
+        {
+            var departments = await _departmentAppService.SelectAll();
+            ViewBag.Departments = new SelectList(departments, nameof(Department.Id), nameof(Department.Name), selectedDepartmentId);
+
+            var viewModel = await _homeService.GetDoctorsViewModel(selectedDepartmentId, searchQuery, onlyWithAvailableSlots);
             return View(viewModel);
         }
 

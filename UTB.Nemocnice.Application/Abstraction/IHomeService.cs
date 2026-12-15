@@ -7,5 +7,6 @@ namespace UTB.Nemocnice.Application.Abstraction
     {
         Task<IndexViewModel> GetHomeIndexViewModel();
         Task<DepartmentDetailViewModel?> GetDepartmentDetailViewModel(int departmentId);
+        Task<DoctorsViewModel> GetDoctorsViewModel(int? departmentId = null, string? searchQuery = null, bool onlyWithAvailableSlots = false);
     }
 }

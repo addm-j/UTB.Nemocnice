@@ -25,6 +25,9 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Domů</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Doctors">Specialisté</a>
+                        </li>
 
                         @* Rozbalovací menu pouze pro Administrátora *@
                         @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole(nameof(Roles.Admin)))

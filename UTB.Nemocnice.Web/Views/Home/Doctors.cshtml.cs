@@ -1,0 +1,12 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace UTB.Nemocnice.Web.Views.Home
+{
+    public class DoctorsModel : PageModel
+    {
+        public void OnGet()
+        {
+        }
+    }
+}
