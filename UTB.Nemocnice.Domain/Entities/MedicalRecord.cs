@@ -32,5 +32,8 @@ namespace UTB.Nemocnice.Domain.Entities
 
         [DisplayFormat(ConvertEmptyStringToNull = false)]
         public string? Notes { get; set; } = string.Empty;
+
+        public string? AttachmentPath { get; set; }
+        public string? AttachmentFileName { get; set; }
     }
 }

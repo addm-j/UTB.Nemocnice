@@ -17,7 +17,7 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.12")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
@@ -294,6 +294,12 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                     b.Property<int?>("AppointmentId")
                         .HasColumnType("int");
 
+                    b.Property<string>("AttachmentFileName")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("AttachmentPath")
+                        .HasColumnType("longtext");
+
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime(6)");
 
@@ -555,7 +561,7 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@NEMOCNICE.CZ",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEBcWLnpRivFVGB2nLuJ8qZM1eod0etWgtqcZyr9nURpHxWYMZs7IC0dsmYEw4o+JQQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIEN8a3ULzPGkznmWILG7J854mdof9KOJ6bF9gK97fKy1mkGEwH+EVJtB3cOG1KC2g==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "admin_security_stamp",
                             TwoFactorEnabled = false,
@@ -573,7 +579,7 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "NOVAK@NEMOCNICE.CZ",
                             NormalizedUserName = "DOCTOR",
-                            PasswordHash = "AQAAAAIAAYagAAAAEOX+uFh/SxHKp/w3jQpvufIqrHqUiYdfi1hF5gn0FJnpqA0IkM2rUEFDoeQsLgxrrw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAENVloC8vesDPaquqkdogEF4dQFC3MvrYVlsGzAmuUcBW3rEEhO9Fl3+dSdwqqT+4tQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "doctor_security_stamp",
                             TwoFactorEnabled = false,
@@ -591,7 +597,7 @@ namespace UTB.Nemocnice.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "KAREL@SEZNAM.CZ",
                             NormalizedUserName = "PATIENT",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPSvmx2Qc5OQgMl3uXYwu63nJSD/6ldNaw0Q4Z33k6BByUUpMhpRHewNdeiAfAM3sA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOqJx8yBPwQVEdKraDJzDAfkBMw9tgA8YYVheDDsXn1O1uKfokwCXv3CaSp9MKyXdg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "patient_security_stamp",
                             TwoFactorEnabled = false,
